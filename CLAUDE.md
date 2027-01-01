@@ -37,7 +37,7 @@ Two scripts write JSON, and `site/render.mjs` turns it into HTML. They are separ
 
 Both scripts produce the same list shape, which is the contract with the page: `{ name, note, linkText, items: [{ title, value, bar, url, text }] }`. `value`, `bar` (1-100, relative to number 1) and `text` are optional.
 
-`save()` also stores a `summary` string in each week's file. `writeSummary()` asks an OpenAI-compatible server for it and falls back to `summarize()` if none is set up, the call fails or the reply fails its checks twice. `checkRanks()` ties each "#3 on Google" to the last topic named before it, so `AI_RULES` must keep asking for that wording. A summary problem must never lose a scan, because the scan has already spent credits. Text from the AI must keep saying that AI wrote it. `gh workflow run weekly.yml -f summary_only=true` writes only the newest week's summary again, with no scan.
+`save()` also stores a `summary` string in each week's file. `writeSummary()` asks an OpenAI-compatible server for it and falls back to `summarize()` if none is set up, the call fails or three replies fail the checks. `checkRanks()` ties each "#3 on Google" to the last topic named before it, so `AI_RULES` must keep asking for that wording. A summary problem must never lose a scan, because the scan has already spent credits. Text from the AI must keep saying that AI wrote it. `gh workflow run weekly.yml -f summary_only=true` writes only the newest week's summary again, with no scan.
 
 `summarize()` states only names and ranks, counts Google and YouTube as one list, uses only the Canadian lists, and never includes the YouTube videos list. It reads Google's related searches back from `text`, so keep the `Related: ` format.
 

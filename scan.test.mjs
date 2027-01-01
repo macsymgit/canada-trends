@@ -132,7 +132,7 @@ test('uses the AI summary only when it is available and passes the checks', asyn
     assert.equal(await withReply(bad), facts, String(bad).slice(0, 40))
 })
 
-test('gives the AI one more try, with the reason', async t => {
+test('gives the AI another try, with the reason', async t => {
   t.mock.method(console, 'log', () => {})
   const lists = [{ name: 'Google', note: '', items: [{ title: 'Cuba' }, { title: 'Best Buy' }] }]
   const asked = []
@@ -158,6 +158,7 @@ test('checks every rank in the AI summary against the lists', async () => {
   wrong('World Juniors ranked #2 on Google, while Cuba ranked #3 on Google.', /World Juniors is not #2/)
   wrong("Cuba appeared in 4 of r/canada's top 10 posts.", /in 3 of/)
   wrong("Cuba appeared in 3 of r/canada's top 10 posts, including #2.", /not #2 on Reddit/)
+  wrong('Best Buy ranked #10 on Google. The #1 trends on the other lists were #worldjuniors on X and Werwulf on Wikipedia.', /right after its topic/)
   wrong('Something else ranked #1 on Google.', /the topic is not #1/)
   wrong('Cuba ranked #11 on Google.', /not #11/)
   wrong('The most read article was Werwulf.', /"most"/)

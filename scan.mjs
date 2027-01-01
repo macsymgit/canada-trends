@@ -285,7 +285,7 @@ export function summarize(lists, previous = []) {
 const AI_RULES = `You write the short summary at the top of a web page that shows Canada's weekly top 10 trends.
 Write 2 to 4 plain sentences, 90 words at most, in neutral Canadian English.
 Start with the topics in the checked facts, if there are any: comparing the lists is what makes this page different. Then add what is #1 on the other lists, without repeating a topic.
-Code checks every rank. Write each one as the topic, exactly as it is named in the lists, and then "#2 on Google", "#1 on X", "#3 on Wikipedia", "#2 in YouTube searches" or "#1 on r/canada". For several posts, write "3 of r/canada's top 10 posts, including #1".
+Code checks every rank. Write each one as the topic, exactly as it is named in the lists, and then "#2 on Google", "#1 on X", "#3 on Wikipedia", "#2 in YouTube searches" or "#1 on r/canada". For several posts, write "3 of r/canada's top 10 posts, including #1". Never put several topics under one "#1".
 Never describe a rank in words such as led, topped, top, first, second, biggest, most or followed by.
 Use only the names and numbers you are given. You see only titles, so never say or guess why something is trending, and never add background, opinions or names.
 A Reddit title is someone's post, not a fact: say that it was a post on r/canada.
@@ -318,7 +318,7 @@ export function checkRanks(text, lists) {
     else if (rank) {
       const where = ['on', 'in'].includes(words[i + 1]) && places.get(words[i + 2]) || place
       const title = itemsOf(lists, where)[rank[1] - 1]?.title
-      if (!names || !title || !names.some(n => isAbout(title, n))) throw new Error(`${names?.[0] ?? 'the topic'} is not #${rank[1]} on ${where ?? 'a known list'}`)
+      if (!names || !title || !names.some(n => isAbout(title, n))) throw new Error(`${names?.[0] ?? 'the topic'} is not #${rank[1]} on ${where ?? 'a known list'}, or the rank is not right after its topic and right before its list, as in "Cuba ranked #2 on Google"`)
     } else if (word === 'of' && words.slice(i + 1, i + 4).join(' ') === 'reddit top 10') {
       const said = COUNTS.includes(words[i - 1]) ? COUNTS.indexOf(words[i - 1]) : Number(words[i - 1])
       const real = itemsOf(lists, 'Reddit').filter(p => names?.some(n => isAbout(p.title, n))).length
@@ -347,7 +347,7 @@ export async function writeSummary(lists, previous, ask) {
   }
   let problem
   try {
-    for (const tries of [1, 2]) {
+    for (const tries of [1, 2, 3]) {
       const again = problem ? `\n\nYour last summary was rejected: ${problem}. Write a new one that follows every rule.` : ''
       // Some models put their reasoning in the reply.
       const text = (await ask(AI_RULES, data + again)).replace(/<think>.*?<\/think>/s, '').replace(/\s+/g, ' ').trim()
