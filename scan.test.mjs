@@ -122,7 +122,7 @@ test('uses the AI summary only when it is available and passes the checks', asyn
 
   let sent
   await writeSummary(lists, undefined, async (rules, data) => { sent = data; return 'Fine.' })
-  assert.ok(sent.includes('#1 Cuba (500,000+ searches)') && sent.includes(facts) && !sent.includes('secret/repo'))
+  assert.ok(sent.includes('1. Cuba (500,000+ searches)') && sent.includes(facts) && !sent.includes('secret/repo'))
   assert.equal(await withReply('<think>It has 99 parts</think>\nCuba led with 500,000 searches.'), 'Cuba led with 500,000 searches. (Summary written by AI from the lists below.)')
 
   assert.equal(await writeSummary(lists), facts)

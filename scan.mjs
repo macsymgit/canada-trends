@@ -283,7 +283,7 @@ export function summarize(lists, previous = []) {
 
 const AI_RULES = `You write the short summary at the top of a web page that shows Canada's weekly top 10 trends.
 Write 2 to 4 plain sentences, 90 words at most, in neutral Canadian English.
-Start with the topics in the checked facts, if there are any: comparing the lists is what makes this page different. Then add what led the other lists.
+Start with the topics in the checked facts, if there are any: comparing the lists is what makes this page different. Then add what led the other lists, without repeating a topic.
 Give the exact rank with each claim, such as "#2 on Google". Say that something led or topped a list only if it is #1, and never skip a rank when you name the top few.
 Use only the names and numbers you are given. You see only titles, so never say or guess why something is trending, and never add background, opinions or names.
 A Reddit title is someone's post, not a fact: say that it was a top post on r/canada.
@@ -300,7 +300,7 @@ export async function writeSummary(lists, previous, ask) {
   if (!ask) return facts
   try {
     const data = lists.filter(l => ['Google', 'YouTube', 'Reddit', 'X', 'Wikipedia'].includes(l.name) && l.items.length)
-      .map(l => `${l.name}: ${l.note}\n${l.items.map((i, n) => `#${n + 1} ${i.title}${i.value ? ` (${i.value})` : ''}`).join('\n')}`)
+      .map(l => `${l.name}: ${l.note}\n${l.items.map((i, n) => `${n + 1}. ${i.title}${i.value ? ` (${i.value})` : ''}`).join('\n')}`)
       .concat(facts && `Checked facts: ${facts}`).join('\n\n')
     // Some models put their reasoning in the reply.
     const text = (await ask(AI_RULES, data)).replace(/<think>.*?<\/think>/s, '').replace(/\s+/g, ' ').trim()
