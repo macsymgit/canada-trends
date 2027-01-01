@@ -203,8 +203,25 @@ async function githubList(getJson) {
   }
 }
 
+// Product Hunt's API is free for non-commercial use and asks for a link back.
+async function productHuntList(getLaunches) {
+  const posts = await getLaunches(new Date(Date.now() - WEEK_MS).toISOString())
+  return {
+    note: 'Most voted launches of the past 7 days on Product Hunt. Worldwide, not just Canada.',
+    linkText: 'Open on Product Hunt',
+    items: posts.map(p => ({
+      title: p.name,
+      value: `${p.votesCount.toLocaleString('en-CA')} votes`,
+      bar: barFor(p.votesCount, posts[0].votesCount),
+      url: p.url.split('?')[0],
+      text: `${p.tagline} | ${p.commentsCount.toLocaleString('en-CA')} comments`,
+    })),
+  }
+}
+
 // To add a site, write a function that returns { note, linkText, items } and add it to `sites`.
-export async function scan(call, getJson, getText) {
+// getLaunches is undefined when there is no Product Hunt token; the page then leaves that list out.
+export async function scan(call, getJson, getText, getLaunches) {
   const topics = call([{ provider: 'firecrawl-trends', capability: 'trends/trending_now', options: { geo: GEO, hours: 168 } }])
     .then(([{ trends }]) => mergeTopics(trends))
   const sites = {
@@ -215,6 +232,7 @@ export async function scan(call, getJson, getText) {
     Wikipedia: wikipediaList(getJson),
     'Hacker News': hackerNewsList(getJson),
     GitHub: githubList(getJson),
+    ...(getLaunches && { 'Product Hunt': productHuntList(getLaunches) }),
   }
   const results = await Promise.allSettled(Object.values(sites))
   const lists = Object.keys(sites).map((name, i) => {
@@ -267,7 +285,22 @@ async function fetchText(url) {
 
 const fetchJson = async url => JSON.parse(await fetchText(url))
 
+async function fetchLaunches(postedAfter) {
+  const res = await fetch('https://api.producthunt.com/v2/api/graphql', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${process.env.PRODUCTHUNT_TOKEN}` },
+    body: JSON.stringify({
+      query: `query($postedAfter: DateTime!) { posts(first: ${TOP}, order: VOTES, postedAfter: $postedAfter) { nodes { name tagline votesCount commentsCount url } } }`,
+      variables: { postedAfter },
+    }),
+    signal: AbortSignal.timeout(30_000),
+  })
+  const { data, errors } = await res.json()
+  if (!data?.posts) throw new Error(`Product Hunt returned ${res.status}: ${JSON.stringify(errors).slice(0, 300)}`)
+  return data.posts.nodes
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (API_URL === CLOUD && !process.env.FIRECRAWL_API_KEY) throw new Error('Set FIRECRAWL_API_KEY first')
-  console.log('Saved', await save(await scan(firecrawl, fetchJson, fetchText)))
+  console.log('Saved', await save(await scan(firecrawl, fetchJson, fetchText, process.env.PRODUCTHUNT_TOKEN && fetchLaunches)))
 }

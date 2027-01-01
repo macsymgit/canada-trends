@@ -21,7 +21,7 @@ To preview the YouTube videos list without a key, save https://macsymgit.github.
 - **Push to `main`**: goes live immediately. It does not scan, so it costs no credits.
 - **Monday schedule or `gh workflow run weekly.yml`**: also runs `scan.mjs`, which spends credits, and commits the new data to `main`. Pull before you work.
 
-API keys exist only as GitHub secrets: `FIRECRAWL_API_KEY`, `FIRECRAWL_API_URL` (optional custom server), `YOUTUBE_API_KEY`. An unset secret arrives as an empty string, not undefined.
+API keys exist only as GitHub secrets: `FIRECRAWL_API_KEY`, `FIRECRAWL_API_URL` (optional custom server), `YOUTUBE_API_KEY`, `PRODUCTHUNT_TOKEN`. An unset secret arrives as an empty string, not undefined.
 
 ## Architecture
 
@@ -32,7 +32,7 @@ Two scripts write JSON, and `site/index.html` renders it in the browser. They ar
 
 Both produce the same list shape, which is the contract with the page: `{ name, note, linkText, items: [{ title, value, bar, url, text }] }`. `value`, `bar` (1-100, relative to number 1) and `text` are optional.
 
-`scan(call, getJson, getText)` takes its network functions as arguments, which is how the tests fake them. `call` runs a batch of Firecrawl data-provider requests (`POST /v2/scrape` with an `alexandria` body); `getJson` and `getText` are for free public APIs and pages. Sites run in parallel and are isolated: one that fails or returns fewer than 10 items becomes an empty "Could not be updated this week." list, and the scan throws only if every site fails.
+`scan(call, getJson, getText, getLaunches)` takes its network functions as arguments, which is how the tests fake them. `call` runs a batch of Firecrawl data-provider requests (`POST /v2/scrape` with an `alexandria` body); `getJson` and `getText` are for free public APIs and pages. `getLaunches` is Product Hunt's API, and is undefined without a token, which drops that list. Sites run in parallel and are isolated: one that fails or returns fewer than 10 items becomes an empty "Could not be updated this week." list, and the scan throws only if every site fails.
 
 Google and YouTube share one pipeline:
 

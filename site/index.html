@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Canada Top 10 Trends</title>
-<meta name="description" content="The top 10 trending topics in Canada on Google, YouTube, Reddit, X and Wikipedia, plus Hacker News and GitHub, updated every Monday.">
+<meta name="description" content="The top 10 trending topics in Canada on Google, YouTube, Reddit, X and Wikipedia, plus Hacker News, GitHub and Product Hunt, updated every Monday.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><rect width='10' height='10' fill='%23c8102e'/><path d='M2 7l2-3 2 2 2-4' stroke='white' fill='none'/></svg>">
 <style>
   :root { color-scheme: light dark; --bg: light-dark(#eef2f8, #0f1830); --ink: light-dark(#0f1a33, #eaf0fb);
@@ -36,6 +36,7 @@
   [data-site="X"] { --c: #0c6675; }
   [data-site="Wikipedia"] { --c: #4f41ad; }
   [data-site="Hacker News"] { --c: #ffb52e; --on: #0f1a33; }
+  [data-site="Product Hunt"] { --c: #86501c; }
   [data-site="GitHub"] { --c: #17704a; }
 
   .lead { display: flex; flex-direction: column; background: var(--c); color: var(--on); border-radius: 16px; padding: 14px 12px; }
@@ -81,7 +82,7 @@
   <label>Week of <select id="week"></select></label>
 </header>
 <main id="lists"></main>
-<footer>Updated every Monday. Select a topic for details. Data: Google Trends via Firecrawl, Reddit, X via <a href="https://getdaytrends.com/canada/">getdaytrends.com</a>, Wikipedia, Hacker News, GitHub.
+<footer>Updated every Monday. Select a topic for details. Data: Google Trends via Firecrawl, Reddit, X via <a href="https://getdaytrends.com/canada/">getdaytrends.com</a>, Wikipedia, Hacker News, GitHub, <a href="https://www.producthunt.com">Product Hunt</a>.
   <p id="youtube-terms" hidden>The YouTube videos list uses YouTube API Services. By using it you agree to the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. See also the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. This site sets no cookies and collects no visitor data itself; GitHub hosts it and may log visits.</p>
 </footer>
 <script type="module">

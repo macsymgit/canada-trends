@@ -78,6 +78,16 @@ test('a failing or short site does not block the others', async t => {
   await assert.rejects(scan(down, down, down), /Every site failed/)
 })
 
+test('adds Product Hunt only when it has a token', async () => {
+  const good = fakeCall(() => 5)
+  const launches = names.slice(0, 10).map((n, i) => ({ name: n, tagline: `About ${n}`, votesCount: 1000 - i, commentsCount: 7, url: `https://www.producthunt.com/products/${n}?utm_campaign=x` }))
+  const last = async getLaunches => (await scan(good, fakeJson, fakeText, getLaunches)).lists.at(-1)
+  assert.equal((await last()).name, 'GitHub')
+  const list = await last(async () => launches)
+  assert.equal(list.name, 'Product Hunt')
+  assert.deepEqual(list.items[0], { title: 'apple', value: '1,000 votes', bar: 100, url: 'https://www.producthunt.com/products/apple', text: 'About apple | 7 comments' })
+})
+
 test('lists YouTube videos, with or without a view count', () => {
   const video = { id: 'abc', snippet: { title: 'Song', channelTitle: 'Band' } }
   const [shown, hidden] = videoList([{ ...video, statistics: { viewCount: '1234567' } }, { ...video, statistics: {} }]).items
