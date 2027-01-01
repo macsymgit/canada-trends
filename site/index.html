@@ -48,7 +48,9 @@
   <label>Week of <select id="week"></select></label>
 </header>
 <main id="lists"></main>
-<footer>Updated every Monday. Select a topic for details. Data: Google Trends via Firecrawl, Reddit, Hacker News, GitHub.</footer>
+<footer>Updated every Monday. Select a topic for details. Data: Google Trends via Firecrawl, Reddit, Hacker News, GitHub.
+  <p id="youtube-terms" hidden>The YouTube videos list uses YouTube API Services. By using it you agree to the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. See also the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. This site sets no cookies and collects no visitor data itself; GitHub hosts it and may log visits.</p>
+</footer>
 <script type="module">
   const $ = id => document.getElementById(id)
   const el = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls ?? '', textContent: text ?? '' })
@@ -59,8 +61,8 @@
   }
   function topic(item, rank, linkText) {
     const details = el('details'), summary = el('summary'), bar = el('div', 'bar'), more = el('div', 'more')
-    bar.style.width = `${item.bar}%`
-    summary.append(el('span', 'rank', rank), el('span', 'title', item.title), el('span', 'value', item.value), bar)
+    if (item.bar) bar.style.width = `${item.bar}%`
+    summary.append(el('span', 'rank', rank), el('span', 'title', item.title), el('span', 'value', item.value), ...(item.bar ? [bar] : []))
     if (item.text) more.append(el('p', '', item.text))
     more.append(Object.assign(el('a', '', linkText), { href: item.url, target: '_blank', rel: 'noopener' }))
     details.append(summary, more)
@@ -72,6 +74,9 @@
   async function show(week) {
     try {
       const { updated, lists } = await getJson(`data/${week}.json`)
+      const showVideos = videos && week === newest
+      if (showVideos) lists.splice(2, 0, videos)
+      $('youtube-terms').hidden = !showVideos
       $('updated').textContent = `Last updated ${new Date(updated).toLocaleString('en-CA', { dateStyle: 'full', timeStyle: 'short', timeZone: 'America/Toronto' })} ET`
       $('lists').replaceChildren(...lists.map(list => {
         const section = el('section'), ol = el('ol')
@@ -86,11 +91,15 @@
     }
   }
 
+  let newest, videos
   try {
     const weeks = await getJson('data/index.json')
+    newest = weeks[0]
+    // YouTube's policies: do not show its data once it is over 30 days old.
+    videos = await getJson('data/videos.json').then(v => v && Date.now() - Date.parse(v.updated) < 30 * 864e5 ? v : null).catch(() => null)
     $('week').append(...weeks.map(w => new Option(new Date(`${w}T12:00`).toLocaleDateString('en-CA', { dateStyle: 'medium' }), w)))
     $('week').onchange = e => show(e.target.value)
-    await show(weeks[0])
+    await show(newest)
   } catch (err) {
     console.error(err)
     $('updated').textContent = 'No lists published yet.'

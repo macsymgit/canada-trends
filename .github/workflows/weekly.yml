@@ -36,6 +36,9 @@ jobs:
           git add site/data
           git diff --cached --quiet || git commit -m 'Weekly scan'
           git push
+      - env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: node videos.mjs
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

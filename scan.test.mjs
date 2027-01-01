@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { nameTopic, mergeTopics, scan } from './scan.mjs'
+import { videoList } from './videos.mjs'
 
 const trend = (term, search_volume, related_queries = []) => ({ term, search_volume, related_queries })
 
@@ -59,4 +60,11 @@ test('a failing or short site does not block the others', async t => {
   assert.deepEqual(filled(await scan(good, down)), ['Google', 'YouTube', 'Reddit'])
   assert.deepEqual(filled(await scan(down, fakeJson)), ['Hacker News', 'GitHub'])
   await assert.rejects(scan(down, down), /Every site failed/)
+})
+
+test('lists YouTube videos, with or without a view count', () => {
+  const video = { id: 'abc', snippet: { title: 'Song', channelTitle: 'Band' } }
+  const [shown, hidden] = videoList([{ ...video, statistics: { viewCount: '1234567' } }, { ...video, statistics: {} }]).items
+  assert.deepEqual(shown, { title: 'Song', value: '1.2M views', url: 'https://www.youtube.com/watch?v=abc', text: 'By Band' })
+  assert.equal(hidden.value, '')
 })
