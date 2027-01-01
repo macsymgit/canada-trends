@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T13:10:44.433Z",
+ "updated": "2027-01-01T13:37:35.602Z",
  "lists": [
   {
    "name": "Google",
@@ -11,21 +11,28 @@
      "value": "500,000+ searches",
      "bar": 100,
      "url": "https://www.google.com/search?q=new+year%27s+eve&gl=ca",
-     "text": "Related: happy new year 2027, happy new year, happy new year 2027 images, countdown to 2027, new years, new years eve"
+     "text": "Related: taylor swift, ryan seacrest new year's eve, dick clark new years, new years rockin eve, dick clark new year's 2027, new years rockin eve 2027"
     },
     {
      "title": "Cuba Strikes",
      "value": "500,000+ searches",
      "bar": 100,
      "url": "https://www.google.com/search?q=cuba+strikes&gl=ca",
-     "text": "Related: cuba news, airstrike, donald trump cuba strikes, cuba, united kingdom, global news"
+     "text": "Related: cuba news, cuba, us cuba, us attacks cuba, marco rubio, u.s. cuba"
     },
     {
      "title": "World Juniors",
      "value": "200,000+ searches",
      "bar": 40,
      "url": "https://www.google.com/search?q=world+juniors&gl=ca",
-     "text": "Related: canada world juniors, world juniors 2027 schedule, junior hockey schedule, canada vs czechia, canada world juniors schedule, world juniors standings"
+     "text": "Related: canada world juniors, world juniors 2027 schedule, junior hockey schedule, canada vs czechia, world juniors standings, canada world juniors schedule"
+    },
+    {
+     "title": "Happy New Year 2027",
+     "value": "100,000+ searches",
+     "bar": 20,
+     "url": "https://www.google.com/search?q=happy+new+year+2027&gl=ca",
+     "text": "Related: happy new year, happy new year 2027 images, countdown to 2027, happy new years, new year's eve 2027, what time is it in new york"
     },
     {
      "title": "90 Million Lottery Winner Canada",
@@ -42,11 +49,11 @@
      "text": "Related: kucherov, toronto maple leafs nikita kucherov, kucherov suspension, tampa bay lightning nikita kucherov, kucherov maple leafs trade rumors, what did nikita kucherov do"
     },
     {
-     "title": "Winter",
+     "title": "California Flooding",
      "value": "100,000+ searches",
      "bar": 20,
-     "url": "https://www.google.com/search?q=winter&gl=ca",
-     "text": "Related: california storms flooding, blizzard, fireworks near me tonight, california weather"
+     "url": "https://www.google.com/search?q=california+flooding&gl=ca",
+     "text": "Related: winter, california storms flooding, blizzard, fireworks near me tonight, california weather"
     },
     {
      "title": "Maple Leafs vs Canadiens",
@@ -68,13 +75,6 @@
      "bar": 20,
      "url": "https://www.google.com/search?q=nfl&gl=ca",
      "text": "Related: nfl scores, seahawks, seattle seahawks, rams, seahawks standings, nfl playoff picture"
-    },
-    {
-     "title": "New Year's Day",
-     "value": "50,000+ searches",
-     "bar": 10,
-     "url": "https://www.google.com/search?q=new+year%27s+day&gl=ca",
-     "text": ""
     }
    ]
   },
@@ -87,31 +87,25 @@
      "title": "Cuba Strikes",
      "bar": 100,
      "url": "https://www.youtube.com/results?search_query=cuba+strikes",
-     "text": "Related: cuba news, airstrike, donald trump cuba strikes, cuba, united kingdom, global news"
+     "text": "Related: cuba news, cuba, us cuba, us attacks cuba, marco rubio, u.s. cuba"
     },
     {
      "title": "Harry Potter",
-     "bar": 67,
+     "bar": 68,
      "url": "https://www.youtube.com/results?search_query=harry+potter",
-     "text": "Related: exact time, boycott, harry potter show, new harry potter, dominic mclaughlin, harry potter cast"
-    },
-    {
-     "title": "Winter",
-     "bar": 43,
-     "url": "https://www.youtube.com/results?search_query=winter",
-     "text": "Related: california storms flooding, blizzard, fireworks near me tonight, california weather"
+     "text": "Related: exact time, boycott, new harry potter, dominic mclaughlin, harry potter cast, harry potter hbo series cast"
     },
     {
      "title": "New Year's Eve",
-     "bar": 43,
+     "bar": 65,
      "url": "https://www.youtube.com/results?search_query=new+year%27s+eve",
-     "text": "Related: happy new year 2027, happy new year, happy new year 2027 images, countdown to 2027, new years, new years eve"
+     "text": "Related: taylor swift, ryan seacrest new year's eve, dick clark new years, new years rockin eve, dick clark new year's 2027, new years rockin eve 2027"
     },
     {
      "title": "World Juniors",
      "bar": 30,
      "url": "https://www.youtube.com/results?search_query=world+juniors",
-     "text": "Related: canada world juniors, world juniors 2027 schedule, junior hockey schedule, canada vs czechia, canada world juniors schedule, world juniors standings"
+     "text": "Related: canada world juniors, world juniors 2027 schedule, junior hockey schedule, canada vs czechia, world juniors standings, canada world juniors schedule"
     },
     {
      "title": "NFL",
@@ -126,10 +120,10 @@
      "text": "Related: edmonton oilers vs boston bruins, oilers – bruins, oilers game tonight, justin brazeau, oilers, boston bruins"
     },
     {
-     "title": "Ottawa",
-     "bar": 13,
-     "url": "https://www.youtube.com/results?search_query=ottawa",
-     "text": "Related: neeraj datta, ctv news ottawa, neeraj datta ottawa, nurse stabbed ottawa, michael lavergne ottawa, ctv national news"
+     "title": "Happy New Year 2027",
+     "bar": 9,
+     "url": "https://www.youtube.com/results?search_query=happy+new+year+2027",
+     "text": "Related: happy new year, happy new year 2027 images, countdown to 2027, happy new years, new year's eve 2027, what time is it in new york"
     },
     {
      "title": "Rogers Security Breach",
@@ -142,6 +136,12 @@
      "bar": 5,
      "url": "https://www.youtube.com/results?search_query=nikita+kucherov",
      "text": "Related: kucherov, toronto maple leafs nikita kucherov, kucherov suspension, tampa bay lightning nikita kucherov, kucherov maple leafs trade rumors, what did nikita kucherov do"
+    },
+    {
+     "title": "Draymond Green",
+     "bar": 3,
+     "url": "https://www.youtube.com/results?search_query=draymond+green",
+     "text": "Related: anthony davis, anthony davis trade, draymond green trade, nba trade anthony davis, moses moody, jimmy butler"
     }
    ]
   },
@@ -159,17 +159,17 @@
     },
     {
      "title": "84% of Canadians 'rightly refute' that they are guests on Indigenous lands: poll",
-     "value": "3,370 points",
+     "value": "3,373 points",
      "bar": 86,
      "url": "https://www.reddit.com/r/canada/comments/1yxbubz/84_of_canadians_rightly_refute_that_they_are/",
-     "text": "1,554 comments"
+     "text": "1,555 comments"
     },
     {
      "title": "23% of refugees still on welfare a decade after gaining permanent residence in Canada",
-     "value": "2,655 points",
-     "bar": 67,
+     "value": "2,659 points",
+     "bar": 68,
      "url": "https://www.reddit.com/r/canada/comments/1yxm3m7/23_of_refugees_still_on_welfare_a_decade_after/",
-     "text": "681 comments"
+     "text": "685 comments"
     },
     {
      "title": "55% Canadians want delay in U.S. trade deal until Trump’s gone: poll",
@@ -180,7 +180,7 @@
     },
     {
      "title": "Should 8 in 10 workers at a Tim Hortons franchise be temporary foreign workers?",
-     "value": "2,171 points",
+     "value": "2,173 points",
      "bar": 55,
      "url": "https://www.reddit.com/r/canada/comments/1yulpw8/should_8_in_10_workers_at_a_tim_hortons_franchise/",
      "text": "572 comments"
@@ -194,7 +194,7 @@
     },
     {
      "title": "Trump to slap 35% tariff on Canadian cars and auto parts",
-     "value": "1,850 points",
+     "value": "1,864 points",
      "bar": 47,
      "url": "https://www.reddit.com/r/canada/comments/1yyf20p/trump_to_slap_35_tariff_on_canadian_cars_and_auto/",
      "text": "678 comments"
@@ -219,6 +219,73 @@
      "bar": 33,
      "url": "https://www.reddit.com/r/canada/comments/1ywgicj/cra_reports_revenue_surge_after_crackdown_on/",
      "text": "177 comments"
+    }
+   ]
+  },
+  {
+   "name": "X",
+   "note": "Hashtags that trended in Canada on the most days of the past 7. From getdaytrends.com.",
+   "linkText": "Search on X",
+   "items": [
+    {
+     "title": "#worldjuniors",
+     "value": "6 days",
+     "bar": 100,
+     "url": "https://x.com/search?q=%23worldjuniors"
+    },
+    {
+     "title": "#GoHabsGo",
+     "value": "5 days",
+     "bar": 83,
+     "url": "https://x.com/search?q=%23GoHabsGo"
+    },
+    {
+     "title": "#Flames",
+     "value": "3 days",
+     "bar": 50,
+     "url": "https://x.com/search?q=%23Flames"
+    },
+    {
+     "title": "#Leafs",
+     "value": "3 days",
+     "bar": 50,
+     "url": "https://x.com/search?q=%23Leafs"
+    },
+    {
+     "title": "#Canucks",
+     "value": "3 days",
+     "bar": 50,
+     "url": "https://x.com/search?q=%23Canucks"
+    },
+    {
+     "title": "#TeamCanada",
+     "value": "2 days",
+     "bar": 33,
+     "url": "https://x.com/search?q=%23TeamCanada"
+    },
+    {
+     "title": "#SuperRIZIN6",
+     "value": "2 days",
+     "bar": 33,
+     "url": "https://x.com/search?q=%23SuperRIZIN6"
+    },
+    {
+     "title": "#مهرجان_الشيخ_زايد",
+     "value": "2 days",
+     "bar": 33,
+     "url": "https://x.com/search?q=%23%D9%85%D9%87%D8%B1%D8%AC%D8%A7%D9%86_%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%D8%B2%D8%A7%D9%8A%D8%AF"
+    },
+    {
+     "title": "#WhoDey",
+     "value": "2 days",
+     "bar": 33,
+     "url": "https://x.com/search?q=%23WhoDey"
+    },
+    {
+     "title": "#SheikhZayedFestival",
+     "value": "2 days",
+     "bar": 33,
+     "url": "https://x.com/search?q=%23SheikhZayedFestival"
     }
    ]
   },
@@ -306,59 +373,66 @@
    "items": [
     {
      "title": "anomalyco/bloodshot",
-     "value": "8,752 stars",
+     "value": "8,774 stars",
      "bar": 100,
      "url": "https://github.com/anomalyco/bloodshot",
      "text": "A code-first film studio written in Blood | Language: C"
     },
     {
      "title": "context-dot-dev/blood-browser",
-     "value": "6,105 stars",
+     "value": "6,112 stars",
      "bar": 70,
      "url": "https://github.com/context-dot-dev/blood-browser",
      "text": "A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file | Language: JavaScript"
     },
     {
      "title": "zhinea/tinydroid",
-     "value": "4,898 stars",
+     "value": "4,923 stars",
      "bar": 56,
      "url": "https://github.com/zhinea/tinydroid",
      "text": "An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in one process, without a virtual machine, on Windows, Linux and in the browser. | Language: Rust"
     },
     {
      "title": "everettjf/PocketNT",
-     "value": "4,869 stars",
+     "value": "4,884 stars",
      "bar": 56,
      "url": "https://github.com/everettjf/PocketNT",
      "text": "Run Windows programs on Android without a virtual machine: ARM64 natively, x64 and 32-bit x86 with Windows' own translator. A user-mode NT kernel. | Language: C++"
     },
     {
      "title": "DeadInternetStudios/wet-pixels",
-     "value": "4,689 stars",
+     "value": "4,721 stars",
      "bar": 54,
      "url": "https://github.com/DeadInternetStudios/wet-pixels",
      "text": "Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engine, with real-time 3D lighting and weather in Godot. | Language: Python"
     },
     {
      "title": "NarYuki/Droidmony",
-     "value": "3,506 stars",
+     "value": "3,523 stars",
      "bar": 40,
      "url": "https://github.com/NarYuki/Droidmony",
      "text": "HarmonyOS as an ordinary app on arm64 Android phones: no VM, no root | Language: Kotlin"
     },
     {
      "title": "constantterm/gln",
-     "value": "3,081 stars",
+     "value": "3,085 stars",
      "bar": 35,
      "url": "https://github.com/constantterm/gln",
      "text": "Language: Lean"
     },
     {
      "title": "rysana-os/ftlc",
-     "value": "2,296 stars",
+     "value": "2,297 stars",
      "bar": 26,
      "url": "https://github.com/rysana-os/ftlc",
      "text": "FTLC is a C and C++ compiler | Language: C++"
+    },
+    {
+     "title": "mino-minomushi/NatuPy",
+     "value": "2,167 stars",
+     "bar": 25,
+     "url": "https://github.com/mino-minomushi/NatuPy",
+     "text": "自然な乳揺れを、科学する。Natural Breast Motion Physics in Python | Language: Python"
     },
     {
      "title": "andrew-babo/gflow4ai",
@@ -366,13 +440,6 @@
      "bar": 25,
      "url": "https://github.com/andrew-babo/gflow4ai",
      "text": "GFlow for AI Agents — a free, open-source Windows studio that lets Claude, ChatGPT, Cursor or any MCP/REST agent create images and videos with your own Google Flow accounts. | Language: TypeScript"
-    },
-    {
-     "title": "mino-minomushi/NatuPy",
-     "value": "2,137 stars",
-     "bar": 24,
-     "url": "https://github.com/mino-minomushi/NatuPy",
-     "text": "自然な乳揺れを、科学する。Natural Breast Motion Physics in Python | Language: Python"
     }
    ]
   }
