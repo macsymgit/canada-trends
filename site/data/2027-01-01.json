@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T12:55:10.134Z",
+ "updated": "2027-01-01T13:04:45.134Z",
  "lists": [
   {
    "name": "Google",
@@ -11,7 +11,7 @@
      "value": "500,000+ searches",
      "bar": 100,
      "url": "https://www.google.com/search?q=new+year%27s+eve&gl=ca",
-     "text": "Related: happy new year 2027, happy new year, happy new year 2027 images, fireworks, new year's eve 2027, what time is it in new york"
+     "text": "Related: happy new year 2027, happy new year, happy new year 2027 images, new year, new years eve, fireworks"
     },
     {
      "title": "Cuba Strikes",
@@ -25,7 +25,7 @@
      "value": "200,000+ searches",
      "bar": 40,
      "url": "https://www.google.com/search?q=world+juniors&gl=ca",
-     "text": "Related: canada world juniors, world juniors 2027 schedule, canada vs czechia, junior hockey schedule, world juniors standings, canada vs czechia score"
+     "text": "Related: canada world juniors, world juniors 2027 schedule, junior hockey schedule, canada vs czechia, world juniors standings, canada vs czechia score"
     },
     {
      "title": "90 Million Lottery Winner Canada",
@@ -40,13 +40,6 @@
      "bar": 20,
      "url": "https://www.google.com/search?q=nikita+kucherov&gl=ca",
      "text": "Related: kucherov, toronto maple leafs nikita kucherov, kucherov suspension, tampa bay lightning nikita kucherov, kucherov maple leafs trade rumors, what did nikita kucherov do"
-    },
-    {
-     "title": "Gerard Gallant",
-     "value": "100,000+ searches",
-     "bar": 20,
-     "url": "https://www.google.com/search?q=gerard+gallant&gl=ca",
-     "text": "Related: maple leafs vs kings, toronto maple leafs vs los angeles kings, leafs game, maple leafs – kings, leafs, alex laferriere"
     },
     {
      "title": "Winter",
@@ -75,6 +68,13 @@
      "bar": 20,
      "url": "https://www.google.com/search?q=nfl&gl=ca",
      "text": "Related: nfl scores, seahawks, seattle seahawks, rams, seahawks standings, nfl playoff picture"
+    },
+    {
+     "title": "New Year's Day",
+     "value": "50,000+ searches",
+     "bar": 10,
+     "url": "https://www.google.com/search?q=new+year%27s+day&gl=ca",
+     "text": "Related: what's open on new year's day"
     }
    ]
   },
@@ -90,34 +90,28 @@
      "text": "Related: cuba news, airstrike, cuba, united kingdom, us cuba, us attacks cuba"
     },
     {
-     "title": "New Years Countdown",
-     "bar": 98,
-     "url": "https://www.youtube.com/results?search_query=new+years+countdown",
-     "text": "Related: countdown to 2027, new year countdown, countdown, nye countdown, new years count down, new year's countdown"
-    },
-    {
      "title": "Harry Potter",
      "bar": 67,
      "url": "https://www.youtube.com/results?search_query=harry+potter",
      "text": "Related: exact time, boycott, harry potter show, new harry potter, dominic mclaughlin, harry potter cast"
     },
     {
-     "title": "Winter",
+     "title": "New Year's Eve",
      "bar": 44,
-     "url": "https://www.youtube.com/results?search_query=winter",
-     "text": "Related: california storms flooding, blizzard, fireworks near me tonight, california weather"
+     "url": "https://www.youtube.com/results?search_query=new+year%27s+eve",
+     "text": "Related: happy new year 2027, happy new year, happy new year 2027 images, new year, new years eve, fireworks"
     },
     {
-     "title": "New Year's Eve",
+     "title": "Winter",
      "bar": 43,
-     "url": "https://www.youtube.com/results?search_query=new+year%27s+eve",
-     "text": "Related: happy new year 2027, happy new year, happy new year 2027 images, fireworks, new year's eve 2027, what time is it in new york"
+     "url": "https://www.youtube.com/results?search_query=winter",
+     "text": "Related: california storms flooding, blizzard, fireworks near me tonight, california weather"
     },
     {
      "title": "World Juniors",
      "bar": 30,
      "url": "https://www.youtube.com/results?search_query=world+juniors",
-     "text": "Related: canada world juniors, world juniors 2027 schedule, canada vs czechia, junior hockey schedule, world juniors standings, canada vs czechia score"
+     "text": "Related: canada world juniors, world juniors 2027 schedule, junior hockey schedule, canada vs czechia, world juniors standings, canada vs czechia score"
     },
     {
      "title": "NFL",
@@ -142,6 +136,12 @@
      "bar": 5,
      "url": "https://www.youtube.com/results?search_query=nikita+kucherov",
      "text": "Related: kucherov, toronto maple leafs nikita kucherov, kucherov suspension, tampa bay lightning nikita kucherov, kucherov maple leafs trade rumors, what did nikita kucherov do"
+    },
+    {
+     "title": "Draymond Green",
+     "bar": 3,
+     "url": "https://www.youtube.com/results?search_query=draymond+green",
+     "text": "Related: anthony davis, anthony davis trade, draymond green trade, nba trade anthony davis, moses moody, jimmy butler"
     }
    ]
   },
@@ -229,56 +229,56 @@
    "items": [
     {
      "title": "anomalyco/bloodshot",
-     "value": "8,745 stars",
+     "value": "8,749 stars",
      "bar": 100,
      "url": "https://github.com/anomalyco/bloodshot",
      "text": "A code-first film studio written in Blood | Language: C"
     },
     {
      "title": "context-dot-dev/blood-browser",
-     "value": "6,096 stars",
+     "value": "6,099 stars",
      "bar": 70,
      "url": "https://github.com/context-dot-dev/blood-browser",
      "text": "A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file | Language: JavaScript"
     },
     {
      "title": "zhinea/tinydroid",
-     "value": "4,880 stars",
+     "value": "4,892 stars",
      "bar": 56,
      "url": "https://github.com/zhinea/tinydroid",
      "text": "An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in one process, without a virtual machine, on Windows, Linux and in the browser. | Language: Rust"
     },
     {
      "title": "everettjf/PocketNT",
-     "value": "4,860 stars",
+     "value": "4,866 stars",
      "bar": 56,
      "url": "https://github.com/everettjf/PocketNT",
      "text": "Run Windows programs on Android without a virtual machine: ARM64 natively, x64 and 32-bit x86 with Windows' own translator. A user-mode NT kernel. | Language: C++"
     },
     {
      "title": "DeadInternetStudios/wet-pixels",
-     "value": "4,667 stars",
-     "bar": 53,
+     "value": "4,681 stars",
+     "bar": 54,
      "url": "https://github.com/DeadInternetStudios/wet-pixels",
      "text": "Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engine, with real-time 3D lighting and weather in Godot. | Language: Python"
     },
     {
      "title": "NarYuki/Droidmony",
-     "value": "3,503 stars",
+     "value": "3,504 stars",
      "bar": 40,
      "url": "https://github.com/NarYuki/Droidmony",
      "text": "HarmonyOS as an ordinary app on arm64 Android phones: no VM, no root | Language: Kotlin"
     },
     {
      "title": "constantterm/gln",
-     "value": "3,080 stars",
+     "value": "3,081 stars",
      "bar": 35,
      "url": "https://github.com/constantterm/gln",
      "text": "Language: Lean"
     },
     {
      "title": "rysana-os/ftlc",
-     "value": "2,294 stars",
+     "value": "2,295 stars",
      "bar": 26,
      "url": "https://github.com/rysana-os/ftlc",
      "text": "FTLC is a C and C++ compiler | Language: C++"
@@ -292,7 +292,7 @@
     },
     {
      "title": "mino-minomushi/NatuPy",
-     "value": "2,127 stars",
+     "value": "2,135 stars",
      "bar": 24,
      "url": "https://github.com/mino-minomushi/NatuPy",
      "text": "自然な乳揺れを、科学する。Natural Breast Motion Physics in Python | Language: Python"
