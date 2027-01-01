@@ -159,6 +159,8 @@ test('checks every rank in the AI summary against the lists', async () => {
   wrong("Cuba appeared in 4 of r/canada's top 10 posts.", /in 3 of/)
   wrong("Cuba appeared in 3 of r/canada's top 10 posts, including #2.", /not #2 on Reddit/)
   wrong('Best Buy ranked #10 on Google. The #1 trends on the other lists were #worldjuniors on X and Werwulf on Wikipedia.', /right after its topic/)
+  // Also real: only the #1 post was about that.
+  wrong("Cuba Strikes came up #2 on Google, and 3 of r/canada's top 10 posts, including #1, were about PM Carney condemning U.S. strikes on Cuba.", /what several posts were about/)
   wrong('Something else ranked #1 on Google.', /the topic is not #1/)
   wrong('Cuba ranked #11 on Google.', /not #11/)
   wrong('The most read article was Werwulf.', /"most"/)

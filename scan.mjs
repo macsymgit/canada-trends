@@ -290,8 +290,9 @@ Write the way a friendly Canadian would tell a neighbour about the week: warm, s
 Write 4 to 6 lines, 100 words at most in total. Put each line on its own line, with no bullets or numbers in front:
 - Line 1 is a short, inviting opening that names two or three of the week's topics, with no ranks.
 - Each other line is one sentence about one topic and names that topic. Vary how the sentences start and run.
+Two lines in the right style, with made-up topics: "Maple Syrup Day popped up all over: #2 on Google, #4 on X and #7 on Wikipedia." and "Snow Tires kept people busy too, at #5 on Google and in 2 of r/canada's top 10 posts, including #3."
 Start with the topics in the checked facts, if there are any: comparing the lists is what makes this page different. Then add what is #1 on the other lists, without repeating a topic.
-Code checks every rank. Write each one as the topic, exactly as it is named in the lists, and then "#2 on Google", "#1 on X", "#3 on Wikipedia", "#2 in YouTube searches" or "#1 on r/canada". For several posts, write "3 of r/canada's top 10 posts, including #1". Never put several topics under one "#1".
+Code checks every rank. Write each one as the topic, exactly as it is named in the lists, and then "#2 on Google", "#1 on X", "#3 on Wikipedia", "#2 in YouTube searches" or "#1 on r/canada". For several posts, name the topic first and then write "in 3 of r/canada's top 10 posts, including #1". Do not say what the posts were about, because each one is different. Never put several topics under one "#1".
 Never describe a rank in words. Do not use any of these words, except in "top 10 posts": ${[...RANK_WORDS].join(', ')}.
 Use only the names and numbers you are given. You see only titles, so never say or guess why something is trending, and never add background, opinions or names.
 A Reddit title is someone's post, not a fact: say that it was a post on r/canada.
@@ -328,6 +329,7 @@ export function checkRanks(text, lists) {
       const said = COUNTS.includes(words[i - 1]) ? COUNTS.indexOf(words[i - 1]) : Number(words[i - 1])
       const real = itemsOf(lists, 'Reddit').filter(p => names?.some(n => isAbout(p.title, n))).length
       if (said !== real) throw new Error(`${names?.[0] ?? 'the topic'} is in ${real} of the top 10 posts on r/canada, not ${words[i - 1]}`)
+      if (words.includes('about', i)) throw new Error('it says what several posts were about, but each post is different')
     } else if (RANK_WORDS.has(word) && !(word === 'top' && words[i + 1] === '10')) throw new Error(`"${word}" describes a rank without its number`)
   })
 }
