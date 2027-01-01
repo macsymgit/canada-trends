@@ -22,6 +22,8 @@ To preview the YouTube videos list without a key, save https://macsymgit.github.
 - **Push to `main`**: goes live immediately. It does not scan, so it costs no credits.
 - **Monday schedule or `gh workflow run weekly.yml`**: also runs `scan.mjs`, which spends credits, and commits the new data to `main`. Pull before you work.
 
+`site/googlea8df2ef8d806f948.html` proves ownership to Google Search Console. Keep it, or the site loses its verification.
+
 API keys exist only as GitHub secrets: `FIRECRAWL_API_KEY`, `FIRECRAWL_API_URL` (optional custom server), `YOUTUBE_API_KEY`, `PRODUCTHUNT_TOKEN`. An unset secret arrives as an empty string, not undefined.
 
 ## Architecture
