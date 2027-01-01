@@ -2,6 +2,10 @@
 
 **Live at https://macsymgit.github.io/canada-trends/**
 
+[![The page on January 1, 2027: a short weekly summary above coloured top 10 boards](docs/screenshot.png)](https://macsymgit.github.io/canada-trends/)
+
+<!-- Leave the YouTube videos board out of screenshots: YouTube does not allow keeping its data over 30 days. -->
+
 A static page with the week's top 10 in Canada on Google, YouTube (searches and videos), Reddit (r/canada), X and Wikipedia, plus Hacker News, GitHub and Product Hunt (worldwide), updated every Monday.
 
 - `scan.mjs` gets the data and writes `site/data/<date>.json`. It needs Node 22+ and has no dependencies.
