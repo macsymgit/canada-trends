@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T13:04:45.134Z",
+ "updated": "2027-01-01T13:10:44.433Z",
  "lists": [
   {
    "name": "Google",
@@ -11,21 +11,21 @@
      "value": "500,000+ searches",
      "bar": 100,
      "url": "https://www.google.com/search?q=new+year%27s+eve&gl=ca",
-     "text": "Related: happy new year 2027, happy new year, happy new year 2027 images, new year, new years eve, fireworks"
+     "text": "Related: happy new year 2027, happy new year, happy new year 2027 images, countdown to 2027, new years, new years eve"
     },
     {
      "title": "Cuba Strikes",
      "value": "500,000+ searches",
      "bar": 100,
      "url": "https://www.google.com/search?q=cuba+strikes&gl=ca",
-     "text": "Related: cuba news, airstrike, cuba, united kingdom, us cuba, us attacks cuba"
+     "text": "Related: cuba news, airstrike, donald trump cuba strikes, cuba, united kingdom, global news"
     },
     {
      "title": "World Juniors",
      "value": "200,000+ searches",
      "bar": 40,
      "url": "https://www.google.com/search?q=world+juniors&gl=ca",
-     "text": "Related: canada world juniors, world juniors 2027 schedule, junior hockey schedule, canada vs czechia, world juniors standings, canada vs czechia score"
+     "text": "Related: canada world juniors, world juniors 2027 schedule, junior hockey schedule, canada vs czechia, canada world juniors schedule, world juniors standings"
     },
     {
      "title": "90 Million Lottery Winner Canada",
@@ -74,7 +74,7 @@
      "value": "50,000+ searches",
      "bar": 10,
      "url": "https://www.google.com/search?q=new+year%27s+day&gl=ca",
-     "text": "Related: what's open on new year's day"
+     "text": ""
     }
    ]
   },
@@ -87,7 +87,7 @@
      "title": "Cuba Strikes",
      "bar": 100,
      "url": "https://www.youtube.com/results?search_query=cuba+strikes",
-     "text": "Related: cuba news, airstrike, cuba, united kingdom, us cuba, us attacks cuba"
+     "text": "Related: cuba news, airstrike, donald trump cuba strikes, cuba, united kingdom, global news"
     },
     {
      "title": "Harry Potter",
@@ -96,22 +96,22 @@
      "text": "Related: exact time, boycott, harry potter show, new harry potter, dominic mclaughlin, harry potter cast"
     },
     {
-     "title": "New Year's Eve",
-     "bar": 44,
-     "url": "https://www.youtube.com/results?search_query=new+year%27s+eve",
-     "text": "Related: happy new year 2027, happy new year, happy new year 2027 images, new year, new years eve, fireworks"
-    },
-    {
      "title": "Winter",
      "bar": 43,
      "url": "https://www.youtube.com/results?search_query=winter",
      "text": "Related: california storms flooding, blizzard, fireworks near me tonight, california weather"
     },
     {
+     "title": "New Year's Eve",
+     "bar": 43,
+     "url": "https://www.youtube.com/results?search_query=new+year%27s+eve",
+     "text": "Related: happy new year 2027, happy new year, happy new year 2027 images, countdown to 2027, new years, new years eve"
+    },
+    {
      "title": "World Juniors",
      "bar": 30,
      "url": "https://www.youtube.com/results?search_query=world+juniors",
-     "text": "Related: canada world juniors, world juniors 2027 schedule, junior hockey schedule, canada vs czechia, world juniors standings, canada vs czechia score"
+     "text": "Related: canada world juniors, world juniors 2027 schedule, junior hockey schedule, canada vs czechia, canada world juniors schedule, world juniors standings"
     },
     {
      "title": "NFL",
@@ -126,6 +126,12 @@
      "text": "Related: edmonton oilers vs boston bruins, oilers – bruins, oilers game tonight, justin brazeau, oilers, boston bruins"
     },
     {
+     "title": "Ottawa",
+     "bar": 13,
+     "url": "https://www.youtube.com/results?search_query=ottawa",
+     "text": "Related: neeraj datta, ctv news ottawa, neeraj datta ottawa, nurse stabbed ottawa, michael lavergne ottawa, ctv national news"
+    },
+    {
      "title": "Rogers Security Breach",
      "bar": 9,
      "url": "https://www.youtube.com/results?search_query=rogers+security+breach",
@@ -136,12 +142,83 @@
      "bar": 5,
      "url": "https://www.youtube.com/results?search_query=nikita+kucherov",
      "text": "Related: kucherov, toronto maple leafs nikita kucherov, kucherov suspension, tampa bay lightning nikita kucherov, kucherov maple leafs trade rumors, what did nikita kucherov do"
+    }
+   ]
+  },
+  {
+   "name": "Reddit",
+   "note": "Top posts on r/canada over the past 7 days.",
+   "linkText": "Open on Reddit",
+   "items": [
+    {
+     "title": "PM Carney condemns U.S. strikes on Cuba",
+     "value": "3,936 points",
+     "bar": 100,
+     "url": "https://www.reddit.com/r/canada/comments/1yvo6ef/pm_carney_condemns_us_strikes_on_cuba/",
+     "text": "601 comments"
     },
     {
-     "title": "Draymond Green",
-     "bar": 3,
-     "url": "https://www.youtube.com/results?search_query=draymond+green",
-     "text": "Related: anthony davis, anthony davis trade, draymond green trade, nba trade anthony davis, moses moody, jimmy butler"
+     "title": "84% of Canadians 'rightly refute' that they are guests on Indigenous lands: poll",
+     "value": "3,370 points",
+     "bar": 86,
+     "url": "https://www.reddit.com/r/canada/comments/1yxbubz/84_of_canadians_rightly_refute_that_they_are/",
+     "text": "1,554 comments"
+    },
+    {
+     "title": "23% of refugees still on welfare a decade after gaining permanent residence in Canada",
+     "value": "2,655 points",
+     "bar": 67,
+     "url": "https://www.reddit.com/r/canada/comments/1yxm3m7/23_of_refugees_still_on_welfare_a_decade_after/",
+     "text": "681 comments"
+    },
+    {
+     "title": "55% Canadians want delay in U.S. trade deal until Trump’s gone: poll",
+     "value": "2,386 points",
+     "bar": 61,
+     "url": "https://www.reddit.com/r/canada/comments/1yujng1/55_canadians_want_delay_in_us_trade_deal_until/",
+     "text": "249 comments"
+    },
+    {
+     "title": "Should 8 in 10 workers at a Tim Hortons franchise be temporary foreign workers?",
+     "value": "2,171 points",
+     "bar": 55,
+     "url": "https://www.reddit.com/r/canada/comments/1yulpw8/should_8_in_10_workers_at_a_tim_hortons_franchise/",
+     "text": "572 comments"
+    },
+    {
+     "title": "US strikes on Cuba will provoke a bigger Canadian backlash than Venezuela did",
+     "value": "1,993 points",
+     "bar": 51,
+     "url": "https://www.reddit.com/r/canada/comments/1yvs8z4/us_strikes_on_cuba_will_provoke_a_bigger_canadian/",
+     "text": "627 comments"
+    },
+    {
+     "title": "Trump to slap 35% tariff on Canadian cars and auto parts",
+     "value": "1,850 points",
+     "bar": 47,
+     "url": "https://www.reddit.com/r/canada/comments/1yyf20p/trump_to_slap_35_tariff_on_canadian_cars_and_auto/",
+     "text": "678 comments"
+    },
+    {
+     "title": "Joint statement by the foreign ministers of Canada, Brazil, and Mexico on the situation in Cuba",
+     "value": "1,844 points",
+     "bar": 47,
+     "url": "https://www.reddit.com/r/canada/comments/1yw5uld/joint_statement_by_the_foreign_ministers_of/",
+     "text": "463 comments"
+    },
+    {
+     "title": "Man faces deportation after $100K Lululemon shoplifting bust in B.C. - BC",
+     "value": "1,548 points",
+     "bar": 39,
+     "url": "https://www.reddit.com/r/canada/comments/1ywmnoa/man_faces_deportation_after_100k_lululemon/",
+     "text": "325 comments"
+    },
+    {
+     "title": "CRA reports revenue surge after crackdown on trucking companies’ use of self-employed driversS",
+     "value": "1,314 points",
+     "bar": 33,
+     "url": "https://www.reddit.com/r/canada/comments/1ywgicj/cra_reports_revenue_surge_after_crackdown_on/",
+     "text": "177 comments"
     }
    ]
   },
@@ -229,42 +306,42 @@
    "items": [
     {
      "title": "anomalyco/bloodshot",
-     "value": "8,749 stars",
+     "value": "8,752 stars",
      "bar": 100,
      "url": "https://github.com/anomalyco/bloodshot",
      "text": "A code-first film studio written in Blood | Language: C"
     },
     {
      "title": "context-dot-dev/blood-browser",
-     "value": "6,099 stars",
+     "value": "6,105 stars",
      "bar": 70,
      "url": "https://github.com/context-dot-dev/blood-browser",
      "text": "A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file | Language: JavaScript"
     },
     {
      "title": "zhinea/tinydroid",
-     "value": "4,892 stars",
+     "value": "4,898 stars",
      "bar": 56,
      "url": "https://github.com/zhinea/tinydroid",
      "text": "An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in one process, without a virtual machine, on Windows, Linux and in the browser. | Language: Rust"
     },
     {
      "title": "everettjf/PocketNT",
-     "value": "4,866 stars",
+     "value": "4,869 stars",
      "bar": 56,
      "url": "https://github.com/everettjf/PocketNT",
      "text": "Run Windows programs on Android without a virtual machine: ARM64 natively, x64 and 32-bit x86 with Windows' own translator. A user-mode NT kernel. | Language: C++"
     },
     {
      "title": "DeadInternetStudios/wet-pixels",
-     "value": "4,681 stars",
+     "value": "4,689 stars",
      "bar": 54,
      "url": "https://github.com/DeadInternetStudios/wet-pixels",
      "text": "Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engine, with real-time 3D lighting and weather in Godot. | Language: Python"
     },
     {
      "title": "NarYuki/Droidmony",
-     "value": "3,504 stars",
+     "value": "3,506 stars",
      "bar": 40,
      "url": "https://github.com/NarYuki/Droidmony",
      "text": "HarmonyOS as an ordinary app on arm64 Android phones: no VM, no root | Language: Kotlin"
@@ -278,7 +355,7 @@
     },
     {
      "title": "rysana-os/ftlc",
-     "value": "2,295 stars",
+     "value": "2,296 stars",
      "bar": 26,
      "url": "https://github.com/rysana-os/ftlc",
      "text": "FTLC is a C and C++ compiler | Language: C++"
@@ -292,7 +369,7 @@
     },
     {
      "title": "mino-minomushi/NatuPy",
-     "value": "2,135 stars",
+     "value": "2,137 stars",
      "bar": 24,
      "url": "https://github.com/mino-minomushi/NatuPy",
      "text": "自然な乳揺れを、科学する。Natural Breast Motion Physics in Python | Language: Python"
