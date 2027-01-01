@@ -108,6 +108,24 @@ async function youtubeList(topics, call) {
   }
 }
 
+// Reddit has no free official feed any more, so this uses a third-party provider (1 credit).
+// Publish only titles, scores and links: no usernames or post text.
+async function redditList(call) {
+  const [{ posts }] = await call([{ provider: 'scrapecreators', capability: 'reddit/subreddit-posts', options: { subreddit: 'canada', sort: 'top', timeframe: 'week' } }])
+  const top = posts.filter(p => !p.over_18).sort((a, b) => b.score - a.score).slice(0, TOP)
+  return {
+    note: 'Top posts on r/canada over the past 7 days.',
+    linkText: 'Open on Reddit',
+    items: top.map(p => ({
+      title: p.title,
+      value: `${p.score.toLocaleString('en-CA')} points`,
+      bar: barFor(p.score, top[0].score),
+      url: `https://www.reddit.com${p.permalink}`,
+      text: `${p.num_comments.toLocaleString('en-CA')} comments`,
+    })),
+  }
+}
+
 async function hackerNewsList(getJson) {
   const since = Math.floor((Date.now() - WEEK_MS) / 1000)
   const { hits } = await getJson(`https://hn.algolia.com/api/v1/search?${new URLSearchParams({ tags: 'story', numericFilters: `created_at_i>${since}`, hitsPerPage: 50 })}`)
@@ -148,6 +166,7 @@ export async function scan(call, getJson) {
   const sites = {
     Google: topics.then(googleList),
     YouTube: topics.then(t => youtubeList(t, call)),
+    Reddit: redditList(call),
     'Hacker News': hackerNewsList(getJson),
     GitHub: githubList(getJson),
   }

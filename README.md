@@ -1,6 +1,6 @@
 # Canada Top 10 Trends
 
-A static page with the top 10 trending topics in Canada from Google and YouTube, plus the week's top 10 on Hacker News and GitHub (worldwide), updated every Monday.
+A static page with the top 10 trending topics in Canada from Google, YouTube and Reddit (r/canada), plus the week's top 10 on Hacker News and GitHub (worldwide), updated every Monday.
 
 - `scan.mjs` gets the data and writes `site/data/<date>.json`. It needs Node 22+ and has no dependencies.
 - `site/index.html` is the page. It shows whatever lists are in the data file.
@@ -14,7 +14,7 @@ The YouTube list takes the week's 24 biggest Google topics and ranks them by You
 2. In Settings > Pages, set the source to "GitHub Actions".
 3. To scan now: `gh workflow run weekly.yml`
 
-One scan uses about 35 Firecrawl credits. Hacker News and GitHub are free and need no key.
+One scan uses about 36 Firecrawl credits. Reddit closed its free feeds, so that list comes from a third-party provider through Firecrawl (1 credit). Hacker News and GitHub are free and need no key.
 
 To use another Firecrawl server, also add a secret named `FIRECRAWL_API_URL`, such as `https://firecrawl.example.com`. GitHub must be able to reach it. The key is then optional. The Google and YouTube lists need Firecrawl's trends data, which [self-hosted servers do not include](https://docs.firecrawl.dev/contributing/self-host).
 
@@ -26,4 +26,4 @@ To use another Firecrawl server, also add a secret named `FIRECRAWL_API_URL`, su
 
 ## Add a site
 
-Write a function in `scan.mjs` that returns `{ note, linkText, items }` and add it to `sites` in `scan()`. The page needs no changes. Planned, free sources first: Reddit, Etsy, X.
+Write a function in `scan.mjs` that returns `{ note, linkText, items }` and add it to `sites` in `scan()`. The page needs no changes. Planned, free sources first: Etsy, X.
