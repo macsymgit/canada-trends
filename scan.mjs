@@ -172,10 +172,15 @@ export async function save(result) {
   return date
 }
 
+// An unset GitHub secret arrives as an empty string, hence || and not ??.
+const CLOUD = 'https://api.firecrawl.dev'
+const API_URL = (process.env.FIRECRAWL_API_URL || CLOUD).replace(/\/+$/, '')
+
 async function firecrawl(calls) {
-  const res = await fetch('https://api.firecrawl.dev/v2/scrape', {
+  const key = process.env.FIRECRAWL_API_KEY
+  const res = await fetch(`${API_URL}/v2/scrape`, {
     method: 'POST',
-    headers: { Authorization: `Bearer ${process.env.FIRECRAWL_API_KEY}`, 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...(key && { Authorization: `Bearer ${key}` }) },
     body: JSON.stringify({ alexandria: calls }),
     signal: AbortSignal.timeout(180_000),
   })
@@ -195,6 +200,6 @@ async function fetchJson(url) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  if (!process.env.FIRECRAWL_API_KEY) throw new Error('Set FIRECRAWL_API_KEY first')
+  if (API_URL === CLOUD && !process.env.FIRECRAWL_API_KEY) throw new Error('Set FIRECRAWL_API_KEY first')
   console.log('Saved', await save(await scan(firecrawl, fetchJson)))
 }

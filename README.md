@@ -16,6 +16,8 @@ The YouTube list takes the week's 24 biggest Google topics and ranks them by You
 
 One scan uses about 35 Firecrawl credits. Hacker News and GitHub are free and need no key.
 
+To use another Firecrawl server, also add a secret named `FIRECRAWL_API_URL`, such as `https://firecrawl.example.com`. GitHub must be able to reach it. The key is then optional. The Google and YouTube lists need Firecrawl's trends data, which [self-hosted servers do not include](https://docs.firecrawl.dev/contributing/self-host).
+
 ## Run locally
 
     node --test

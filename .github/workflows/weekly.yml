@@ -27,6 +27,7 @@ jobs:
       - if: github.event_name != 'push'
         env:
           FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+          FIRECRAWL_API_URL: ${{ secrets.FIRECRAWL_API_URL }}
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           node scan.mjs
