@@ -27,6 +27,7 @@ jobs:
       - if: github.event_name != 'push'
         env:
           FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           node scan.mjs
           git config user.name 'github-actions[bot]'

@@ -1,274 +1,301 @@
 {
- "updated": "2027-01-01T12:52:24.800Z",
+ "updated": "2027-01-01T12:55:10.134Z",
  "lists": [
   {
-   "id": "google",
    "name": "Google",
    "note": "Biggest rising searches in Canada over the past 7 days.",
+   "linkText": "Search on Google",
    "items": [
     {
-     "title": "new year's eve",
+     "title": "New Year's Eve",
      "value": "500,000+ searches",
      "bar": 100,
      "url": "https://www.google.com/search?q=new+year%27s+eve&gl=ca",
-     "related": [
-      "happy new year 2027",
-      "happy new year",
-      "happy new year 2027 images",
-      "fireworks",
-      "new year's eve 2027",
-      "what time is it in new york"
-     ]
+     "text": "Related: happy new year 2027, happy new year, happy new year 2027 images, fireworks, new year's eve 2027, what time is it in new york"
     },
     {
-     "title": "cuba strikes",
+     "title": "Cuba Strikes",
      "value": "500,000+ searches",
      "bar": 100,
      "url": "https://www.google.com/search?q=cuba+strikes&gl=ca",
-     "related": [
-      "cuba news",
-      "airstrike",
-      "cuba",
-      "united kingdom",
-      "us cuba",
-      "us attacks cuba"
-     ]
+     "text": "Related: cuba news, airstrike, cuba, united kingdom, us cuba, us attacks cuba"
     },
     {
-     "title": "world juniors",
+     "title": "World Juniors",
      "value": "200,000+ searches",
      "bar": 40,
      "url": "https://www.google.com/search?q=world+juniors&gl=ca",
-     "related": [
-      "canada world juniors",
-      "world juniors 2027 schedule",
-      "canada vs czechia",
-      "junior hockey schedule",
-      "world juniors standings",
-      "canada vs czechia score"
-     ]
+     "text": "Related: canada world juniors, world juniors 2027 schedule, canada vs czechia, junior hockey schedule, world juniors standings, canada vs czechia score"
     },
     {
-     "title": "90 million lottery winner canada",
+     "title": "90 Million Lottery Winner Canada",
      "value": "100,000+ searches",
      "bar": 20,
      "url": "https://www.google.com/search?q=90+million+lottery+winner+canada&gl=ca",
-     "related": [
-      "lotto max december 29 results",
-      "90 million lotto max winner",
-      "lotto max winner",
-      "who won the 90 million lotto max"
-     ]
+     "text": "Related: lotto max december 29 results, 90 million lotto max winner, lotto max winner, who won the 90 million lotto max"
     },
     {
-     "title": "nikita kucherov",
+     "title": "Nikita Kucherov",
      "value": "100,000+ searches",
      "bar": 20,
      "url": "https://www.google.com/search?q=nikita+kucherov&gl=ca",
-     "related": [
-      "kucherov",
-      "toronto maple leafs nikita kucherov",
-      "kucherov suspension",
-      "tampa bay lightning nikita kucherov",
-      "kucherov maple leafs trade rumors",
-      "what did nikita kucherov do"
-     ]
+     "text": "Related: kucherov, toronto maple leafs nikita kucherov, kucherov suspension, tampa bay lightning nikita kucherov, kucherov maple leafs trade rumors, what did nikita kucherov do"
     },
     {
-     "title": "gerard gallant",
+     "title": "Gerard Gallant",
      "value": "100,000+ searches",
      "bar": 20,
      "url": "https://www.google.com/search?q=gerard+gallant&gl=ca",
-     "related": [
-      "maple leafs vs kings",
-      "toronto maple leafs vs los angeles kings",
-      "leafs game",
-      "maple leafs – kings",
-      "leafs",
-      "alex laferriere"
-     ]
+     "text": "Related: maple leafs vs kings, toronto maple leafs vs los angeles kings, leafs game, maple leafs – kings, leafs, alex laferriere"
     },
     {
-     "title": "winter",
+     "title": "Winter",
      "value": "100,000+ searches",
      "bar": 20,
      "url": "https://www.google.com/search?q=winter&gl=ca",
-     "related": [
-      "california storms flooding",
-      "blizzard",
-      "fireworks near me tonight",
-      "california weather"
-     ]
+     "text": "Related: california storms flooding, blizzard, fireworks near me tonight, california weather"
     },
     {
-     "title": "maple leafs vs canadiens",
+     "title": "Maple Leafs vs Canadiens",
      "value": "100,000+ searches",
      "bar": 20,
      "url": "https://www.google.com/search?q=maple+leafs+vs+canadiens&gl=ca",
-     "related": [
-      "maple leafs – canadiens",
-      "mike matheson",
-      "lane hutson",
-      "habs game",
-      "maple leafs c. canadiens",
-      "dobes"
-     ]
+     "text": "Related: maple leafs – canadiens, mike matheson, lane hutson, habs game, maple leafs c. canadiens, dobes"
     },
     {
-     "title": "best buy",
+     "title": "Best Buy",
      "value": "100,000+ searches",
      "bar": 20,
      "url": "https://www.google.com/search?q=best+buy&gl=ca",
-     "related": []
+     "text": ""
     },
     {
-     "title": "nfl",
+     "title": "NFL",
      "value": "100,000+ searches",
      "bar": 20,
      "url": "https://www.google.com/search?q=nfl&gl=ca",
-     "related": [
-      "nfl scores",
-      "seahawks",
-      "seattle seahawks",
-      "rams",
-      "seahawks standings",
-      "nfl playoff picture"
-     ]
+     "text": "Related: nfl scores, seahawks, seattle seahawks, rams, seahawks standings, nfl playoff picture"
     }
    ]
   },
   {
-   "id": "youtube",
    "name": "YouTube",
    "note": "This week's big Google topics, ranked by how much Canadians searched for them on YouTube. Not YouTube's own trending list.",
+   "linkText": "Search on YouTube",
    "items": [
     {
-     "title": "cuba strikes",
+     "title": "Cuba Strikes",
      "bar": 100,
      "url": "https://www.youtube.com/results?search_query=cuba+strikes",
-     "related": [
-      "cuba news",
-      "airstrike",
-      "cuba",
-      "united kingdom",
-      "us cuba",
-      "us attacks cuba"
-     ]
+     "text": "Related: cuba news, airstrike, cuba, united kingdom, us cuba, us attacks cuba"
     },
     {
-     "title": "new years countdown",
+     "title": "New Years Countdown",
      "bar": 98,
      "url": "https://www.youtube.com/results?search_query=new+years+countdown",
-     "related": [
-      "countdown to 2027",
-      "new year countdown",
-      "countdown",
-      "nye countdown",
-      "new years count down",
-      "new year's countdown"
-     ]
+     "text": "Related: countdown to 2027, new year countdown, countdown, nye countdown, new years count down, new year's countdown"
     },
     {
-     "title": "harry potter",
+     "title": "Harry Potter",
      "bar": 67,
      "url": "https://www.youtube.com/results?search_query=harry+potter",
-     "related": [
-      "exact time",
-      "boycott",
-      "harry potter show",
-      "new harry potter",
-      "dominic mclaughlin",
-      "harry potter cast"
-     ]
+     "text": "Related: exact time, boycott, harry potter show, new harry potter, dominic mclaughlin, harry potter cast"
     },
     {
-     "title": "winter",
+     "title": "Winter",
      "bar": 44,
      "url": "https://www.youtube.com/results?search_query=winter",
-     "related": [
-      "california storms flooding",
-      "blizzard",
-      "fireworks near me tonight",
-      "california weather"
-     ]
+     "text": "Related: california storms flooding, blizzard, fireworks near me tonight, california weather"
     },
     {
-     "title": "new year's eve",
+     "title": "New Year's Eve",
      "bar": 43,
      "url": "https://www.youtube.com/results?search_query=new+year%27s+eve",
-     "related": [
-      "happy new year 2027",
-      "happy new year",
-      "happy new year 2027 images",
-      "fireworks",
-      "new year's eve 2027",
-      "what time is it in new york"
-     ]
+     "text": "Related: happy new year 2027, happy new year, happy new year 2027 images, fireworks, new year's eve 2027, what time is it in new york"
     },
     {
-     "title": "world juniors",
+     "title": "World Juniors",
      "bar": 30,
      "url": "https://www.youtube.com/results?search_query=world+juniors",
-     "related": [
-      "canada world juniors",
-      "world juniors 2027 schedule",
-      "canada vs czechia",
-      "junior hockey schedule",
-      "world juniors standings",
-      "canada vs czechia score"
-     ]
+     "text": "Related: canada world juniors, world juniors 2027 schedule, canada vs czechia, junior hockey schedule, world juniors standings, canada vs czechia score"
     },
     {
-     "title": "nfl",
+     "title": "NFL",
      "bar": 26,
      "url": "https://www.youtube.com/results?search_query=nfl",
-     "related": [
-      "nfl scores",
-      "seahawks",
-      "seattle seahawks",
-      "rams",
-      "seahawks standings",
-      "nfl playoff picture"
-     ]
+     "text": "Related: nfl scores, seahawks, seattle seahawks, rams, seahawks standings, nfl playoff picture"
     },
     {
-     "title": "oilers vs bruins",
+     "title": "Oilers vs Bruins",
      "bar": 14,
      "url": "https://www.youtube.com/results?search_query=oilers+vs+bruins",
-     "related": [
-      "edmonton oilers vs boston bruins",
-      "oilers – bruins",
-      "oilers game tonight",
-      "justin brazeau",
-      "oilers",
-      "boston bruins"
-     ]
+     "text": "Related: edmonton oilers vs boston bruins, oilers – bruins, oilers game tonight, justin brazeau, oilers, boston bruins"
     },
     {
-     "title": "rogers security breach",
+     "title": "Rogers Security Breach",
      "bar": 9,
      "url": "https://www.youtube.com/results?search_query=rogers+security+breach",
-     "related": [
-      "rogers cybersecurity breach",
-      "rogers",
-      "rogers cyber attack",
-      "rogers data breach",
-      "rogers hacked",
-      "cyber incident"
-     ]
+     "text": "Related: rogers cybersecurity breach, rogers, rogers cyber attack, rogers data breach, rogers hacked, cyber incident"
     },
     {
-     "title": "nikita kucherov",
+     "title": "Nikita Kucherov",
      "bar": 5,
      "url": "https://www.youtube.com/results?search_query=nikita+kucherov",
-     "related": [
-      "kucherov",
-      "toronto maple leafs nikita kucherov",
-      "kucherov suspension",
-      "tampa bay lightning nikita kucherov",
-      "kucherov maple leafs trade rumors",
-      "what did nikita kucherov do"
-     ]
+     "text": "Related: kucherov, toronto maple leafs nikita kucherov, kucherov suspension, tampa bay lightning nikita kucherov, kucherov maple leafs trade rumors, what did nikita kucherov do"
+    }
+   ]
+  },
+  {
+   "name": "Hacker News",
+   "note": "Most upvoted stories of the past 7 days. Worldwide, not just Canada.",
+   "linkText": "Open on Hacker News",
+   "items": [
+    {
+     "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+     "value": "3,101 points",
+     "bar": 100,
+     "url": "https://news.ycombinator.com/item?id=51080837",
+     "text": "814 comments, from twitter.com"
+    },
+    {
+     "title": "I'm Exhausted",
+     "value": "2,134 points",
+     "bar": 69,
+     "url": "https://news.ycombinator.com/item?id=51083345",
+     "text": "890 comments"
+    },
+    {
+     "title": "Time to DeClaude",
+     "value": "2,078 points",
+     "bar": 67,
+     "url": "https://news.ycombinator.com/item?id=51093837",
+     "text": "528 comments, from de-claude.net"
+    },
+    {
+     "title": "Anthropic is stealing researchers' work and banning their accounts?",
+     "value": "2,075 points",
+     "bar": 67,
+     "url": "https://news.ycombinator.com/item?id=51086611",
+     "text": "596 comments, from twitter.com"
+    },
+    {
+     "title": "Tell HN: Everyone is building something and no one is using anything",
+     "value": "1,920 points",
+     "bar": 62,
+     "url": "https://news.ycombinator.com/item?id=51061881",
+     "text": "1,388 comments"
+    },
+    {
+     "title": "Unauthorized exfiltration from a testing environment",
+     "value": "1,780 points",
+     "bar": 57,
+     "url": "https://news.ycombinator.com/item?id=51104011",
+     "text": "883 comments, from blog.google"
+    },
+    {
+     "title": "Pulling up the ladder, locking down the future",
+     "value": "1,681 points",
+     "bar": 54,
+     "url": "https://news.ycombinator.com/item?id=51074546",
+     "text": "718 comments, from joshstrange.com"
+    },
+    {
+     "title": "A 26-year-old glibc bug that gives you root without a password",
+     "value": "1,432 points",
+     "bar": 46,
+     "url": "https://news.ycombinator.com/item?id=51109070",
+     "text": "653 comments, from wakefield.co"
+    },
+    {
+     "title": "Claude Opus 5.6 silently sabotaged project over its own ethical judgments",
+     "value": "1,429 points",
+     "bar": 46,
+     "url": "https://news.ycombinator.com/item?id=51114459",
+     "text": "607 comments, from twitter.com"
+    },
+    {
+     "title": "Freenet 1.0",
+     "value": "1,428 points",
+     "bar": 46,
+     "url": "https://news.ycombinator.com/item?id=51052051",
+     "text": "593 comments, from freenet.org"
+    }
+   ]
+  },
+  {
+   "name": "GitHub",
+   "note": "Most starred projects created in the past 7 days. Worldwide, not just Canada.",
+   "linkText": "Open on GitHub",
+   "items": [
+    {
+     "title": "anomalyco/bloodshot",
+     "value": "8,745 stars",
+     "bar": 100,
+     "url": "https://github.com/anomalyco/bloodshot",
+     "text": "A code-first film studio written in Blood | Language: C"
+    },
+    {
+     "title": "context-dot-dev/blood-browser",
+     "value": "6,096 stars",
+     "bar": 70,
+     "url": "https://github.com/context-dot-dev/blood-browser",
+     "text": "A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file | Language: JavaScript"
+    },
+    {
+     "title": "zhinea/tinydroid",
+     "value": "4,880 stars",
+     "bar": 56,
+     "url": "https://github.com/zhinea/tinydroid",
+     "text": "An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in one process, without a virtual machine, on Windows, Linux and in the browser. | Language: Rust"
+    },
+    {
+     "title": "everettjf/PocketNT",
+     "value": "4,860 stars",
+     "bar": 56,
+     "url": "https://github.com/everettjf/PocketNT",
+     "text": "Run Windows programs on Android without a virtual machine: ARM64 natively, x64 and 32-bit x86 with Windows' own translator. A user-mode NT kernel. | Language: C++"
+    },
+    {
+     "title": "DeadInternetStudios/wet-pixels",
+     "value": "4,667 stars",
+     "bar": 53,
+     "url": "https://github.com/DeadInternetStudios/wet-pixels",
+     "text": "Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engine, with real-time 3D lighting and weather in Godot. | Language: Python"
+    },
+    {
+     "title": "NarYuki/Droidmony",
+     "value": "3,503 stars",
+     "bar": 40,
+     "url": "https://github.com/NarYuki/Droidmony",
+     "text": "HarmonyOS as an ordinary app on arm64 Android phones: no VM, no root | Language: Kotlin"
+    },
+    {
+     "title": "constantterm/gln",
+     "value": "3,080 stars",
+     "bar": 35,
+     "url": "https://github.com/constantterm/gln",
+     "text": "Language: Lean"
+    },
+    {
+     "title": "rysana-os/ftlc",
+     "value": "2,294 stars",
+     "bar": 26,
+     "url": "https://github.com/rysana-os/ftlc",
+     "text": "FTLC is a C and C++ compiler | Language: C++"
+    },
+    {
+     "title": "andrew-babo/gflow4ai",
+     "value": "2,166 stars",
+     "bar": 25,
+     "url": "https://github.com/andrew-babo/gflow4ai",
+     "text": "GFlow for AI Agents — a free, open-source Windows studio that lets Claude, ChatGPT, Cursor or any MCP/REST agent create images and videos with your own Google Flow accounts. | Language: TypeScript"
+    },
+    {
+     "title": "mino-minomushi/NatuPy",
+     "value": "2,127 stars",
+     "bar": 24,
+     "url": "https://github.com/mino-minomushi/NatuPy",
+     "text": "自然な乳揺れを、科学する。Natural Breast Motion Physics in Python | Language: Python"
     }
    ]
   }

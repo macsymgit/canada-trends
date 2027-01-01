@@ -6,6 +6,7 @@ const GEO = 'CA'
 const TOP = 10
 // Scores from separate YouTube calls are only comparable through a term they all share.
 const ANCHOR = 'nhl'
+const WEEK_MS = 7 * 24 * 60 * 60 * 1000
 const DATA_DIR = fileURLToPath(new URL('./site/data/', import.meta.url))
 
 const STOP = new Set(('a an and at by de des du en et for from how in is la le les live de news now of on or results ' +
@@ -59,18 +60,22 @@ export function mergeTopics(trends) {
   return topics
 }
 
+// "nfl" -> "NFL", "harry potter" -> "Harry Potter"
+const titleCase = s => s.split(' ').map(w => w === 'vs' ? w : /^[b-df-hj-np-tv-xz]{2,4}$/.test(w) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1)).join(' ')
+const relatedText = t => t.related.length ? `Related: ${t.related.slice(0, 6).join(', ')}` : ''
+const barFor = (n, max) => Math.max(1, Math.round((n / max) * 100))
+
 function googleList(topics) {
   const top = topics.slice(0, TOP)
   return {
-    id: 'google',
-    name: 'Google',
     note: 'Biggest rising searches in Canada over the past 7 days.',
+    linkText: 'Search on Google',
     items: top.map(t => ({
-      title: t.title,
+      title: titleCase(t.title),
       value: `${t.volume.toLocaleString('en-CA')}+ searches`,
-      bar: Math.round((t.volume / top[0].volume) * 100),
+      bar: barFor(t.volume, top[0].volume),
       url: `https://www.google.com/search?${new URLSearchParams({ q: t.title, gl: GEO.toLowerCase() })}`,
-      related: t.related.slice(0, 6),
+      text: relatedText(t),
     })),
   }
 }
@@ -92,24 +97,69 @@ async function youtubeList(topics, call) {
   })
   const top = scored.filter(s => s.score > 0).sort((a, b) => b.score - a.score).slice(0, TOP)
   return {
-    id: 'youtube',
-    name: 'YouTube',
     note: "This week's big Google topics, ranked by how much Canadians searched for them on YouTube. Not YouTube's own trending list.",
+    linkText: 'Search on YouTube',
     items: top.map(({ topic, score }) => ({
-      title: topic.title,
-      bar: Math.max(1, Math.round((score / top[0].score) * 100)),
+      title: titleCase(topic.title),
+      bar: barFor(score, top[0].score),
       url: `https://www.youtube.com/results?${new URLSearchParams({ search_query: topic.title })}`,
-      related: topic.related.slice(0, 6),
+      text: relatedText(topic),
     })),
   }
 }
 
-// To add a site, write a function that returns { id, name, note, items } and add it to `lists`.
-export async function scan(call) {
-  const [{ trends }] = await call([{ provider: 'firecrawl-trends', capability: 'trends/trending_now', options: { geo: GEO, hours: 168 } }])
-  const topics = mergeTopics(trends)
-  const lists = [googleList(topics), await youtubeList(topics, call)]
-  for (const l of lists) if (l.items.length < TOP) throw new Error(`${l.name}: only ${l.items.length} topics found`)
+async function hackerNewsList(getJson) {
+  const since = Math.floor((Date.now() - WEEK_MS) / 1000)
+  const { hits } = await getJson(`https://hn.algolia.com/api/v1/search?${new URLSearchParams({ tags: 'story', numericFilters: `created_at_i>${since}`, hitsPerPage: 50 })}`)
+  const top = hits.sort((a, b) => b.points - a.points).slice(0, TOP)
+  return {
+    note: 'Most upvoted stories of the past 7 days. Worldwide, not just Canada.',
+    linkText: 'Open on Hacker News',
+    items: top.map(h => ({
+      title: h.title,
+      value: `${h.points.toLocaleString('en-CA')} points`,
+      bar: barFor(h.points, top[0].points),
+      url: `https://news.ycombinator.com/item?id=${h.objectID}`,
+      text: `${(h.num_comments ?? 0).toLocaleString('en-CA')} comments${h.url ? `, from ${new URL(h.url).hostname.replace(/^www\./, '')}` : ''}`,
+    })),
+  }
+}
+
+async function githubList(getJson) {
+  const since = new Date(Date.now() - WEEK_MS).toISOString().slice(0, 10)
+  const { items } = await getJson(`https://api.github.com/search/repositories?${new URLSearchParams({ q: `created:>=${since}`, sort: 'stars', order: 'desc', per_page: TOP })}`)
+  return {
+    note: 'Most starred projects created in the past 7 days. Worldwide, not just Canada.',
+    linkText: 'Open on GitHub',
+    items: items.map(r => ({
+      title: r.full_name,
+      value: `${r.stargazers_count.toLocaleString('en-CA')} stars`,
+      bar: barFor(r.stargazers_count, items[0].stargazers_count),
+      url: r.html_url,
+      text: [r.description, r.language && `Language: ${r.language}`].filter(Boolean).join(' | '),
+    })),
+  }
+}
+
+// To add a site, write a function that returns { note, linkText, items } and add it to `sites`.
+export async function scan(call, getJson) {
+  const topics = call([{ provider: 'firecrawl-trends', capability: 'trends/trending_now', options: { geo: GEO, hours: 168 } }])
+    .then(([{ trends }]) => mergeTopics(trends))
+  const sites = {
+    Google: topics.then(googleList),
+    YouTube: topics.then(t => youtubeList(t, call)),
+    'Hacker News': hackerNewsList(getJson),
+    GitHub: githubList(getJson),
+  }
+  const results = await Promise.allSettled(Object.values(sites))
+  const lists = Object.keys(sites).map((name, i) => {
+    const { value, reason } = results[i]
+    const problem = reason ?? (value.items.length < TOP && `only ${value.items.length} topics found`)
+    if (!problem) return { name, ...value }
+    console.log(`::warning::${name}: ${problem}`)
+    return { name, note: 'Could not be updated this week.', items: [] }
+  })
+  if (!lists.some(l => l.items.length)) throw new Error('Every site failed')
   return { updated: new Date().toISOString(), lists }
 }
 
@@ -137,7 +187,14 @@ async function firecrawl(calls) {
   })
 }
 
+async function fetchJson(url) {
+  const headers = url.startsWith('https://api.github.com/') && process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}
+  const res = await fetch(url, { headers, signal: AbortSignal.timeout(30_000) })
+  if (!res.ok) throw new Error(`${new URL(url).hostname} returned ${res.status}`)
+  return res.json()
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (!process.env.FIRECRAWL_API_KEY) throw new Error('Set FIRECRAWL_API_KEY first')
-  console.log('Saved', await save(await scan(firecrawl)))
+  console.log('Saved', await save(await scan(firecrawl, fetchJson)))
 }

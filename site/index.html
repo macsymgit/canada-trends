@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Canada Top 10 Trends</title>
-<meta name="description" content="The top 10 trending topics in Canada, updated every Monday.">
+<meta name="description" content="The top 10 trending topics in Canada on Google and YouTube, plus Hacker News and GitHub, updated every Monday.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><rect width='10' height='10' fill='%23c8102e'/><path d='M2 7l2-3 2 2 2-4' stroke='white' fill='none'/></svg>">
 <style>
   :root { color-scheme: light dark; --bg: light-dark(#f6f7f8, #14171a); --card: light-dark(#fff, #1d2125);
@@ -19,7 +19,7 @@
   h1 span { color: var(--red); }
   #updated { margin: 8px 0 0; color: var(--soft); }
   select { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
-  main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px; align-items: start; }
+  main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 20px; align-items: start; }
   section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
   h2 { margin: 0; font-size: 1.35rem; }
   .note { margin: 4px 0 12px; color: var(--soft); font-size: .88rem; }
@@ -48,7 +48,7 @@
   <label>Week of <select id="week"></select></label>
 </header>
 <main id="lists"></main>
-<footer>Updated every Monday. Select a topic to see related searches. Data: Google Trends via Firecrawl.</footer>
+<footer>Updated every Monday. Select a topic for details. Data: Google Trends via Firecrawl, Hacker News, GitHub.</footer>
 <script type="module">
   const $ = id => document.getElementById(id)
   const el = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls ?? '', textContent: text ?? '' })
@@ -57,15 +57,12 @@
     if (!res.ok) throw new Error(`${path}: ${res.status}`)
     return res.json()
   }
-  // "nfl" -> "NFL", "harry potter" -> "Harry Potter"
-  const nice = s => s.split(' ').map(w => w === 'vs' ? w : /^[b-df-hj-np-tv-xz]{2,4}$/.test(w) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1)).join(' ')
-
-  function topic(item, rank, site) {
+  function topic(item, rank, linkText) {
     const details = el('details'), summary = el('summary'), bar = el('div', 'bar'), more = el('div', 'more')
     bar.style.width = `${item.bar}%`
-    summary.append(el('span', 'rank', rank), el('span', 'title', nice(item.title)), el('span', 'value', item.value), bar)
-    if (item.related.length) more.append(el('p', '', `Related: ${item.related.join(', ')}`))
-    more.append(Object.assign(el('a', '', `Search on ${site}`), { href: item.url, target: '_blank', rel: 'noopener' }))
+    summary.append(el('span', 'rank', rank), el('span', 'title', item.title), el('span', 'value', item.value), bar)
+    if (item.text) more.append(el('p', '', item.text))
+    more.append(Object.assign(el('a', '', linkText), { href: item.url, target: '_blank', rel: 'noopener' }))
     details.append(summary, more)
     const li = el('li')
     li.append(details)
@@ -78,7 +75,7 @@
       $('updated').textContent = `Last updated ${new Date(updated).toLocaleString('en-CA', { dateStyle: 'full', timeStyle: 'short', timeZone: 'America/Toronto' })} ET`
       $('lists').replaceChildren(...lists.map(list => {
         const section = el('section'), ol = el('ol')
-        ol.append(...list.items.map((item, i) => topic(item, i + 1, list.name)))
+        ol.append(...list.items.map((item, i) => topic(item, i + 1, list.linkText)))
         section.append(el('h2', '', list.name), el('p', 'note', list.note), ol)
         return section
       }))
