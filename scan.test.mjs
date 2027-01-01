@@ -36,17 +36,23 @@ const fakeJson = async url => url.includes('algolia')
   ? { hits: names.map((n, i) => ({ title: n, points: i + 1, objectID: `${i}`, num_comments: 2, url: i ? 'https://www.example.com/a' : undefined })) }
   : { items: names.slice(0, 10).map((n, i) => ({ full_name: `a/${n}`, stargazers_count: 100 - i, html_url: `https://github.com/a/${n}`, description: null, language: 'Go' })) }
 
+const fakeText = async () => names.map((n, i) => `<tr><th scope="row" class="pos">${i + 1}</th><td class="main"><a href="/canada/trend/%23${n}%C3%A9/">#${n}é</a></td>` +
+  `<td class="details small text-muted text-right">${i ? '1 day' : '4 days'}</td></tr>`).join('')
+
 test('ranks YouTube across separate calls using the shared anchor', async () => {
   // Each call has its own 0-100 scale: the last group is scaled down 10x, anchor included.
   const scale = k => (['igloo', 'jaguar', 'koala', 'lemon'].includes(k) ? 0.1 : 1)
   const { lists } = await scan(async calls => calls.map(c => c.capability === 'trends/trending_now'
     ? { trends: names.map((n, i) => trend(n, 1000 - i)) }
-    : c.provider === 'scrapecreators' ? { posts } : { points: [{ values: c.options.keywords.map((k, i, all) => (i ? names.indexOf(k) + 1 : 10) * scale(all[1])) }] }), fakeJson)
+    : c.provider === 'scrapecreators' ? { posts } : { points: [{ values: c.options.keywords.map((k, i, all) => (i ? names.indexOf(k) + 1 : 10) * scale(all[1])) }] }), fakeJson, fakeText)
   assert.deepEqual(lists[1].items.map(i => i.title), [...names].reverse().slice(0, 10).map(title))
   assert.equal(lists[0].items[0].title, 'Apple')
   assert.deepEqual(lists[2].items[0], { title: 'koala', value: '11 points', bar: 100, url: 'https://www.reddit.com/r/canada/koala', text: '3 comments' })
-  assert.deepEqual([lists[3].items[0].title, lists[3].items[0].text], ['lemon', '2 comments, from example.com'])
-  assert.deepEqual([lists[4].items[0].title, lists[4].items[0].text], ['a/apple', 'Language: Go'])
+  assert.equal(lists[3].items.length, 10)
+  assert.deepEqual(lists[3].items[0], { title: '#appleé', value: '4 days', bar: 100, url: 'https://x.com/search?q=%23apple%C3%A9' })
+  assert.equal(lists[3].items[1].bar, 25)
+  assert.deepEqual([lists[4].items[0].title, lists[4].items[0].text], ['lemon', '2 comments, from example.com'])
+  assert.deepEqual([lists[5].items[0].title, lists[5].items[0].text], ['a/apple', 'Language: Go'])
 })
 
 test('a failing or short site does not block the others', async t => {
@@ -54,12 +60,12 @@ test('a failing or short site does not block the others', async t => {
   const filled = ({ lists }) => lists.filter(l => l.items.length).map(l => l.name)
   const good = fakeCall(() => 5)
   const down = async () => { throw new Error('down') }
-  assert.deepEqual(filled(await scan(good, fakeJson)), ['Google', 'YouTube', 'Reddit', 'Hacker News', 'GitHub'])
-  assert.deepEqual(filled(await scan(fakeCall((k, i) => (i ? 5 : 0)), fakeJson)), ['Google', 'Reddit', 'Hacker News', 'GitHub'])
-  assert.deepEqual(filled(await scan(fakeCall((k, i) => (i > 1 ? 0 : 5)), fakeJson)), ['Google', 'Reddit', 'Hacker News', 'GitHub'])
-  assert.deepEqual(filled(await scan(good, down)), ['Google', 'YouTube', 'Reddit'])
-  assert.deepEqual(filled(await scan(down, fakeJson)), ['Hacker News', 'GitHub'])
-  await assert.rejects(scan(down, down), /Every site failed/)
+  assert.deepEqual(filled(await scan(good, fakeJson, fakeText)), ['Google', 'YouTube', 'Reddit', 'X', 'Hacker News', 'GitHub'])
+  assert.deepEqual(filled(await scan(fakeCall((k, i) => (i ? 5 : 0)), fakeJson, fakeText)), ['Google', 'Reddit', 'X', 'Hacker News', 'GitHub'])
+  assert.deepEqual(filled(await scan(fakeCall((k, i) => (i > 1 ? 0 : 5)), fakeJson, fakeText)), ['Google', 'Reddit', 'X', 'Hacker News', 'GitHub'])
+  assert.deepEqual(filled(await scan(good, down, down)), ['Google', 'YouTube', 'Reddit'])
+  assert.deepEqual(filled(await scan(down, fakeJson, fakeText)), ['X', 'Hacker News', 'GitHub'])
+  await assert.rejects(scan(down, down, down), /Every site failed/)
 })
 
 test('lists YouTube videos, with or without a view count', () => {

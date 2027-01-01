@@ -32,7 +32,7 @@ Two scripts write JSON, and `site/index.html` renders it in the browser. They ar
 
 Both produce the same list shape, which is the contract with the page: `{ name, note, linkText, items: [{ title, value, bar, url, text }] }`. `value`, `bar` (1-100, relative to number 1) and `text` are optional.
 
-`scan(call, getJson)` takes its network functions as arguments, which is how the tests fake them. `call` runs a batch of Firecrawl data-provider requests (`POST /v2/scrape` with an `alexandria` body); `getJson` is for free public APIs. Sites run in parallel and are isolated: one that fails or returns fewer than 10 items becomes an empty "Could not be updated this week." list, and the scan throws only if every site fails.
+`scan(call, getJson, getText)` takes its network functions as arguments, which is how the tests fake them. `call` runs a batch of Firecrawl data-provider requests (`POST /v2/scrape` with an `alexandria` body); `getJson` and `getText` are for free public APIs and pages. Sites run in parallel and are isolated: one that fails or returns fewer than 10 items becomes an empty "Could not be updated this week." list, and the scan throws only if every site fails.
 
 Google and YouTube share one pipeline:
 
@@ -43,13 +43,15 @@ So the "YouTube" list is a re-ranking of Google's topics, not YouTube's own tren
 
 ## Adding a site
 
-Prefer free sources; Etsy and X are still planned. Write a function in `scan.mjs` that returns `{ note, linkText, items }` and add it to `sites` in `scan()`. The page renders it without changes, but also:
+Prefer free sources; Etsy is still planned. Write a function in `scan.mjs` that returns `{ note, linkText, items }` and add it to `sites` in `scan()`. The page renders it without changes, but also:
 
 - Update the tests: they index `lists[n]` by position and assert the exact site names. A new Firecrawl provider needs a case in both fake `call` functions.
 - Give it a colour in `site/index.html` with a `[data-site="Name"]` rule, and add it to the data sources in the footer.
 - Update the credit cost in `README.md` if it uses Firecrawl.
 
 The Reddit list comes from a third-party provider because Reddit closed its free feeds. Publish only titles, scores, comment counts and links, never usernames or post text.
+
+The X list is parsed from one HTML page on getdaytrends.com. Their terms allow copying trend information but forbid mass extraction, so keep it to that page once per scan, and keep the credit in the note and footer.
 
 ## Page layout
 

@@ -1,6 +1,6 @@
 # Canada Top 10 Trends
 
-A static page with the top 10 trending topics in Canada from Google, YouTube and Reddit (r/canada), plus the week's top 10 on Hacker News and GitHub (worldwide), updated every Monday.
+A static page with the top 10 trending topics in Canada from Google, YouTube, Reddit (r/canada) and X, plus the week's top 10 on Hacker News and GitHub (worldwide), updated every Monday.
 
 - `scan.mjs` gets the data and writes `site/data/<date>.json`. It needs Node 22+ and has no dependencies.
 - `videos.mjs` gets YouTube's most popular videos in Canada at every publish. YouTube does not allow keeping this data over 30 days, so it is not committed or archived.
@@ -15,7 +15,7 @@ The YouTube list takes the week's 24 biggest Google topics and ranks them by You
 2. In Settings > Pages, set the source to "GitHub Actions".
 3. To scan now: `gh workflow run weekly.yml`
 
-One scan uses about 36 Firecrawl credits. Reddit closed its free feeds, so that list comes from a third-party provider through Firecrawl (1 credit). Hacker News and GitHub are free and need no key.
+One scan uses about 36 Firecrawl credits. Reddit closed its free feeds, so that list comes from a third-party provider through Firecrawl (1 credit). X, Hacker News and GitHub are free and need no key. X's own trends API is paid, so that list comes from one page on [getdaytrends.com](https://getdaytrends.com/canada/top/longest/week/), which allows copying trend information but not mass extraction. Keep the credit on the page.
 
 For the YouTube videos list, add a secret named `YOUTUBE_API_KEY` (a Google API key with YouTube Data API v3 enabled, free). Without it, the page leaves that list out.
 
@@ -29,4 +29,4 @@ To use another Firecrawl server, also add a secret named `FIRECRAWL_API_URL`, su
 
 ## Add a site
 
-Write a function in `scan.mjs` that returns `{ note, linkText, items }` and add it to `sites` in `scan()`. The page needs no changes. Planned, free sources first: Etsy, X.
+Write a function in `scan.mjs` that returns `{ note, linkText, items }` and add it to `sites` in `scan()`. The page needs no changes. Planned, free sources first: Etsy.

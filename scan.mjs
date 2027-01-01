@@ -126,6 +126,23 @@ async function redditList(call) {
   }
 }
 
+// X's own trends API is paid. getdaytrends.com allows copying trend information but not mass extraction,
+// so read this one page per scan and keep the credit on the page.
+async function xList(getText) {
+  const html = await getText('https://getdaytrends.com/canada/top/longest/week/')
+  const rows = [...html.matchAll(/href="\/canada\/trend\/([^"/]+)\/">[^<]*<\/a><\/td><td[^>]*>(\d+ days?)</g)].slice(0, TOP)
+  return {
+    note: 'Hashtags that trended in Canada on the most days of the past 7. From getdaytrends.com.',
+    linkText: 'Search on X',
+    items: rows.map(([, tag, days]) => ({
+      title: decodeURIComponent(tag),
+      value: days,
+      bar: barFor(parseInt(days), parseInt(rows[0][2])),
+      url: `https://x.com/search?q=${tag}`,
+    })),
+  }
+}
+
 async function hackerNewsList(getJson) {
   const since = Math.floor((Date.now() - WEEK_MS) / 1000)
   const { hits } = await getJson(`https://hn.algolia.com/api/v1/search?${new URLSearchParams({ tags: 'story', numericFilters: `created_at_i>${since}`, hitsPerPage: 50 })}`)
@@ -160,13 +177,14 @@ async function githubList(getJson) {
 }
 
 // To add a site, write a function that returns { note, linkText, items } and add it to `sites`.
-export async function scan(call, getJson) {
+export async function scan(call, getJson, getText) {
   const topics = call([{ provider: 'firecrawl-trends', capability: 'trends/trending_now', options: { geo: GEO, hours: 168 } }])
     .then(([{ trends }]) => mergeTopics(trends))
   const sites = {
     Google: topics.then(googleList),
     YouTube: topics.then(t => youtubeList(t, call)),
     Reddit: redditList(call),
+    X: xList(getText),
     'Hacker News': hackerNewsList(getJson),
     GitHub: githubList(getJson),
   }
@@ -211,14 +229,17 @@ async function firecrawl(calls) {
   })
 }
 
-async function fetchJson(url) {
-  const headers = url.startsWith('https://api.github.com/') && process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}
+async function fetchText(url) {
+  const headers = { 'User-Agent': 'canada-trends/1.0' }
+  if (url.startsWith('https://api.github.com/') && process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`
   const res = await fetch(url, { headers, signal: AbortSignal.timeout(30_000) })
   if (!res.ok) throw new Error(`${new URL(url).hostname} returned ${res.status}`)
-  return res.json()
+  return res.text()
 }
+
+const fetchJson = async url => JSON.parse(await fetchText(url))
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (API_URL === CLOUD && !process.env.FIRECRAWL_API_KEY) throw new Error('Set FIRECRAWL_API_KEY first')
-  console.log('Saved', await save(await scan(firecrawl, fetchJson)))
+  console.log('Saved', await save(await scan(firecrawl, fetchJson, fetchText)))
 }
