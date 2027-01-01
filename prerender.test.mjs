@@ -13,7 +13,7 @@ const week = { updated: '2027-01-01T12:00:00Z', summary: "Canada's week.\nCuba <
 ] }
 
 test('puts the newest lists in the page, escaped', () => {
-  const html = prerender(page, '2027-01-01', week)
+  const html = prerender(page, '2027-01-01', week, 'script')
   assert.ok(html.includes('<main id="lists" data-week="2027-01-01">'))
   assert.ok(html.includes('&lt;img src=x onerror=&quot;alert(1)&quot;&gt; &amp; &#39;costs&#39; $&amp; $1'))
   assert.ok(html.includes('href="https://example.com/?a=1&amp;b=&quot;2&quot;"'))
@@ -25,10 +25,17 @@ test('puts the newest lists in the page, escaped', () => {
 })
 
 test('leaves a place for YouTube videos but never their data', () => {
-  const html = prerender(page, '2027-01-01', { ...week, lists: [...week.lists, { ...week.lists[1], name: 'GitHub' }] })
+  const html = prerender(page, '2027-01-01', { ...week, lists: [...week.lists, { ...week.lists[1], name: 'GitHub' }] }, 'script')
   assert.match(html, /data-site="X".*<section id="videos"><\/section>.*data-site="GitHub"/s)
 })
 
 test('fails rather than publish an empty page', () => {
-  assert.throws(() => prerender('<main></main>', '2027-01-01', week), /not found/)
+  assert.throws(() => prerender('<main></main>', '2027-01-01', week, 'script'), /not found/)
+})
+
+test('gives render.mjs a new address when it changes, so browsers never mix versions', () => {
+  const address = script => prerender(page, '2027-01-01', week, script).match(/'\.\/render\.mjs\?v=\w{8}'/)?.[0]
+  assert.ok(address('old'))
+  assert.equal(address('old'), address('old'))
+  assert.notEqual(address('old'), address('new'))
 })
