@@ -7,42 +7,71 @@
 <meta name="description" content="The top 10 trending topics in Canada on Google, YouTube and Reddit, plus Hacker News and GitHub, updated every Monday.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><rect width='10' height='10' fill='%23c8102e'/><path d='M2 7l2-3 2 2 2-4' stroke='white' fill='none'/></svg>">
 <style>
-  :root { color-scheme: light dark; --bg: light-dark(#f6f7f8, #14171a); --card: light-dark(#fff, #1d2125);
-    --ink: light-dark(#16191c, #eceff1); --soft: light-dark(#59626a, #a3adb5); --line: light-dark(#dfe3e6, #30363c);
-    --red: light-dark(#c8102e, #ff6b7d); --bar: light-dark(#f3c9cf, #6b2a34); }
+  :root { color-scheme: light dark; --bg: light-dark(#eef2f8, #0f1830); --ink: light-dark(#0f1a33, #eaf0fb);
+    --soft: light-dark(#414e69, #a5b3cf); --line: light-dark(#cbd5e4, #2b3858); --field: light-dark(#fff, #1a2542); }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 system-ui, sans-serif; }
-  header, main, footer { max-width: 1120px; margin: auto; padding: 0 20px; }
-  header { padding-top: 40px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between;
-    padding-bottom: 20px; }
-  h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 2.8rem); line-height: 1.05; letter-spacing: -.03em; }
-  h1 span { color: var(--red); }
-  #updated { margin: 8px 0 0; color: var(--soft); }
-  select { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
-  main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 20px; align-items: start; }
-  section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
-  h2 { margin: 0; font-size: 1.35rem; }
-  .note { margin: 4px 0 12px; color: var(--soft); font-size: .88rem; }
-  ol { list-style: none; margin: 0; padding: 0; }
-  li { border-top: 1px solid var(--line); }
-  summary { display: grid; grid-template-columns: 2rem 1fr auto; gap: 2px 8px; align-items: baseline; padding: 10px 0; cursor: pointer; list-style: none; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.4 "Segoe UI Variable Text", "SF Pro Text", system-ui, sans-serif; }
+  header, main, footer { max-width: 1480px; margin: auto; padding: 0 clamp(16px, 3vw, 40px); }
+  header { padding-top: clamp(28px, 4vw, 52px); padding-bottom: 28px; display: flex; flex-wrap: wrap; gap: 16px 32px;
+    align-items: end; justify-content: space-between; }
+  h1, h2, .lead-title { font-family: "Segoe UI Variable Display", "SF Pro Display", system-ui, sans-serif; }
+  h1 { margin: 0; font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 800; line-height: 1; letter-spacing: -.045em; }
+  #updated { margin: 12px 0 0; color: var(--soft); }
+  label { color: var(--soft); }
+  select { font: inherit; font-weight: 600; color: var(--ink); background: var(--field); border: 1px solid var(--line);
+    border-radius: 99px; padding: 10px 16px; margin-left: 6px; }
+
+  main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 44px 24px; }
+  @media (min-width: 680px) { main { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1040px) { main { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+  /* One colour per site. A new site without one gets the default. */
+  section { --c: #42526e; --on: #fff; --accent: color-mix(in oklab, var(--c) 50%, var(--ink));
+    display: grid; grid-row: span 2; grid-template-rows: subgrid; gap: 8px; }
+  [data-site="Google"] { --c: #1c5bd0; }
+  [data-site="YouTube"] { --c: #c5132f; }
+  [data-site="YouTube videos"] { --c: #86195f; }
+  [data-site="Reddit"] { --c: #bd400a; }
+  [data-site="Hacker News"] { --c: #ffb52e; --on: #0f1a33; }
+  [data-site="GitHub"] { --c: #17704a; }
+
+  .lead { display: flex; flex-direction: column; background: var(--c); color: var(--on); border-radius: 22px; padding: 22px; }
+  h2 { margin: 0; font-size: 1.15rem; font-weight: 700; }
+  .note { margin: 2px 0 32px; font-size: .875rem; }
+  .lead-rank { margin: auto 0 4px; font-weight: 600; }
+  .lead-title { margin: 0 0 12px; font-size: clamp(1.5rem, 2vw, 1.9rem); font-weight: 750; line-height: 1.12; letter-spacing: -.025em;
+    overflow-wrap: anywhere; text-wrap: balance; }
+  .lead-text { margin: 0 0 12px; font-size: .9rem; }
+  .lead a { color: inherit; font-weight: 600; align-self: start; }
+
+  ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; align-content: start; }
+  /* The fill behind each row shows its size next to number 1. */
+  summary { display: grid; grid-template-columns: 1.6rem 1fr auto; gap: 8px; align-items: baseline; padding: 10px 12px; cursor: pointer;
+    list-style: none; border-radius: 10px;
+    background: linear-gradient(color-mix(in oklab, var(--c) 20%, transparent) 0 0) 0 / var(--size, 0%) 100% no-repeat;
+    animation: fill .7s cubic-bezier(.2, .8, .2, 1); }
+  @keyframes fill { from { background-size: 0% 100%; } }
   summary::-webkit-details-marker { display: none; }
-  summary:hover .title { color: var(--red); }
-  :focus-visible { outline: 2px solid var(--red); outline-offset: 2px; border-radius: 4px; }
-  .rank { font-weight: 700; color: var(--red); font-variant-numeric: tabular-nums; }
+  summary:hover .title { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .rank { font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
   .title { font-weight: 600; overflow-wrap: anywhere; }
-  .value { color: var(--soft); font-size: .85rem; }
-  .bar { grid-column: 2 / -1; height: 5px; border-radius: 3px; background: var(--bar); }
-  .more { padding: 0 0 14px 2.5rem; font-size: .92rem; }
+  .value { color: var(--soft); font-size: .85rem; white-space: nowrap; }
+  .more { padding: 6px 12px 12px calc(1.6rem + 20px); font-size: .92rem; }
   .more p { margin: 0 0 6px; color: var(--soft); }
-  a { color: var(--red); }
-  footer { padding-top: 24px; padding-bottom: 40px; color: var(--soft); font-size: .85rem; }
+  .more a { color: var(--accent); font-weight: 600; }
+  footer a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .lead :focus-visible { outline-color: var(--on); border-radius: 4px; }
+  footer { padding-top: 48px; padding-bottom: 48px; color: var(--soft); font-size: .875rem; }
+  footer p { max-width: 80ch; }
+  @media (prefers-reduced-motion: reduce) { summary { animation: none; } }
 </style>
 </head>
 <body>
 <header>
   <div>
-    <h1>Canada <span>Top 10</span> Trends</h1>
+    <h1>Canada Top 10 Trends</h1>
     <p id="updated" role="status">Loading…</p>
   </div>
   <label>Week of <select id="week"></select></label>
@@ -59,14 +88,26 @@
     if (!res.ok) throw new Error(`${path}: ${res.status}`)
     return res.json()
   }
+  const link = (item, text) => Object.assign(el('a', '', text), { href: item.url, target: '_blank', rel: 'noopener' })
+
+  function lead(list) {
+    const div = el('div', 'lead'), [first] = list.items
+    div.append(el('h2', '', list.name), el('p', 'note', list.note))
+    if (first) {
+      div.append(el('p', 'lead-rank', ['No. 1', first.value].filter(Boolean).join(', ')), el('p', 'lead-title', first.title))
+      if (first.text) div.append(el('p', 'lead-text', first.text))
+      div.append(link(first, list.linkText))
+    }
+    return div
+  }
+
   function topic(item, rank, linkText) {
-    const details = el('details'), summary = el('summary'), bar = el('div', 'bar'), more = el('div', 'more')
-    if (item.bar) bar.style.width = `${item.bar}%`
-    summary.append(el('span', 'rank', rank), el('span', 'title', item.title), el('span', 'value', item.value), ...(item.bar ? [bar] : []))
+    const li = el('li'), details = el('details'), summary = el('summary'), more = el('div', 'more')
+    if (item.bar) summary.style.setProperty('--size', `${item.bar}%`)
+    summary.append(el('span', 'rank', rank), el('span', 'title', item.title), el('span', 'value', item.value))
     if (item.text) more.append(el('p', '', item.text))
-    more.append(Object.assign(el('a', '', linkText), { href: item.url, target: '_blank', rel: 'noopener' }))
+    more.append(link(item, linkText))
     details.append(summary, more)
-    const li = el('li')
     li.append(details)
     return li
   }
@@ -79,9 +120,10 @@
       $('youtube-terms').hidden = !showVideos
       $('updated').textContent = `Last updated ${new Date(updated).toLocaleString('en-CA', { dateStyle: 'full', timeStyle: 'short', timeZone: 'America/Toronto' })} ET`
       $('lists').replaceChildren(...lists.map(list => {
-        const section = el('section'), ol = el('ol')
-        ol.append(...list.items.map((item, i) => topic(item, i + 1, list.linkText)))
-        section.append(el('h2', '', list.name), el('p', 'note', list.note), ol)
+        const section = el('section'), ol = Object.assign(el('ol'), { start: 2 })
+        section.dataset.site = list.name
+        ol.append(...list.items.slice(1).map((item, i) => topic(item, i + 2, list.linkText)))
+        section.append(lead(list), ol)
         return section
       }))
     } catch (err) {
