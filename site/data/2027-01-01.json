@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T13:37:35.602Z",
+ "updated": "2027-01-01T13:52:30.896Z",
  "lists": [
   {
    "name": "Google",
@@ -25,14 +25,21 @@
      "value": "200,000+ searches",
      "bar": 40,
      "url": "https://www.google.com/search?q=world+juniors&gl=ca",
-     "text": "Related: canada world juniors, world juniors 2027 schedule, junior hockey schedule, canada vs czechia, world juniors standings, canada world juniors schedule"
+     "text": "Related: canada world juniors, world juniors 2027 schedule, junior hockey schedule, canada vs czechia, canada world juniors schedule, world juniors standings"
+    },
+    {
+     "title": "New Year's Day",
+     "value": "100,000+ searches",
+     "bar": 20,
+     "url": "https://www.google.com/search?q=new+year%27s+day&gl=ca",
+     "text": "Related: what is open on new years day, toronto new year eve fireworks, what's open on new year's day, are restaurants open on new year's day, fireworks toronto, new years eve events near me"
     },
     {
      "title": "Happy New Year 2027",
      "value": "100,000+ searches",
      "bar": 20,
      "url": "https://www.google.com/search?q=happy+new+year+2027&gl=ca",
-     "text": "Related: happy new year, happy new year 2027 images, countdown to 2027, happy new years, new year's eve 2027, what time is it in new york"
+     "text": "Related: happy new year, happy new year 2027 images, countdown to 2027, new years, fireworks, what time is it in new york"
     },
     {
      "title": "90 Million Lottery Winner Canada",
@@ -68,13 +75,6 @@
      "bar": 20,
      "url": "https://www.google.com/search?q=best+buy&gl=ca",
      "text": ""
-    },
-    {
-     "title": "NFL",
-     "value": "100,000+ searches",
-     "bar": 20,
-     "url": "https://www.google.com/search?q=nfl&gl=ca",
-     "text": "Related: nfl scores, seahawks, seattle seahawks, rams, seahawks standings, nfl playoff picture"
     }
    ]
   },
@@ -91,7 +91,7 @@
     },
     {
      "title": "Harry Potter",
-     "bar": 68,
+     "bar": 67,
      "url": "https://www.youtube.com/results?search_query=harry+potter",
      "text": "Related: exact time, boycott, new harry potter, dominic mclaughlin, harry potter cast, harry potter hbo series cast"
     },
@@ -103,13 +103,13 @@
     },
     {
      "title": "World Juniors",
-     "bar": 30,
+     "bar": 29,
      "url": "https://www.youtube.com/results?search_query=world+juniors",
-     "text": "Related: canada world juniors, world juniors 2027 schedule, junior hockey schedule, canada vs czechia, world juniors standings, canada world juniors schedule"
+     "text": "Related: canada world juniors, world juniors 2027 schedule, junior hockey schedule, canada vs czechia, canada world juniors schedule, world juniors standings"
     },
     {
      "title": "NFL",
-     "bar": 26,
+     "bar": 25,
      "url": "https://www.youtube.com/results?search_query=nfl",
      "text": "Related: nfl scores, seahawks, seattle seahawks, rams, seahawks standings, nfl playoff picture"
     },
@@ -123,13 +123,7 @@
      "title": "Happy New Year 2027",
      "bar": 9,
      "url": "https://www.youtube.com/results?search_query=happy+new+year+2027",
-     "text": "Related: happy new year, happy new year 2027 images, countdown to 2027, happy new years, new year's eve 2027, what time is it in new york"
-    },
-    {
-     "title": "Rogers Security Breach",
-     "bar": 9,
-     "url": "https://www.youtube.com/results?search_query=rogers+security+breach",
-     "text": "Related: rogers cybersecurity breach, rogers, rogers cyber attack, rogers data breach, rogers hacked, cyber incident"
+     "text": "Related: happy new year, happy new year 2027 images, countdown to 2027, new years, fireworks, what time is it in new york"
     },
     {
      "title": "Nikita Kucherov",
@@ -142,6 +136,12 @@
      "bar": 3,
      "url": "https://www.youtube.com/results?search_query=draymond+green",
      "text": "Related: anthony davis, anthony davis trade, draymond green trade, nba trade anthony davis, moses moody, jimmy butler"
+    },
+    {
+     "title": "Best Buy",
+     "bar": 3,
+     "url": "https://www.youtube.com/results?search_query=best+buy",
+     "text": ""
     }
    ]
   },
@@ -166,7 +166,7 @@
     },
     {
      "title": "23% of refugees still on welfare a decade after gaining permanent residence in Canada",
-     "value": "2,659 points",
+     "value": "2,662 points",
      "bar": 68,
      "url": "https://www.reddit.com/r/canada/comments/1yxm3m7/23_of_refugees_still_on_welfare_a_decade_after/",
      "text": "685 comments"
@@ -194,17 +194,17 @@
     },
     {
      "title": "Trump to slap 35% tariff on Canadian cars and auto parts",
-     "value": "1,864 points",
+     "value": "1,867 points",
      "bar": 47,
      "url": "https://www.reddit.com/r/canada/comments/1yyf20p/trump_to_slap_35_tariff_on_canadian_cars_and_auto/",
-     "text": "678 comments"
+     "text": "682 comments"
     },
     {
      "title": "Joint statement by the foreign ministers of Canada, Brazil, and Mexico on the situation in Cuba",
      "value": "1,844 points",
      "bar": 47,
      "url": "https://www.reddit.com/r/canada/comments/1yw5uld/joint_statement_by_the_foreign_ministers_of/",
-     "text": "463 comments"
+     "text": "462 comments"
     },
     {
      "title": "Man faces deportation after $100K Lululemon shoplifting bust in B.C. - BC",
@@ -391,7 +391,7 @@
     },
     {
      "title": "Tell HN: Everyone is building something and no one is using anything",
-     "value": "1,920 points",
+     "value": "1,921 points",
      "bar": 62,
      "url": "https://news.ycombinator.com/item?id=51061881",
      "text": "1,388 comments"
@@ -440,49 +440,49 @@
    "items": [
     {
      "title": "anomalyco/bloodshot",
-     "value": "8,774 stars",
+     "value": "8,785 stars",
      "bar": 100,
      "url": "https://github.com/anomalyco/bloodshot",
      "text": "A code-first film studio written in Blood | Language: C"
     },
     {
      "title": "context-dot-dev/blood-browser",
-     "value": "6,112 stars",
+     "value": "6,119 stars",
      "bar": 70,
      "url": "https://github.com/context-dot-dev/blood-browser",
      "text": "A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file | Language: JavaScript"
     },
     {
      "title": "zhinea/tinydroid",
-     "value": "4,923 stars",
+     "value": "4,938 stars",
      "bar": 56,
      "url": "https://github.com/zhinea/tinydroid",
      "text": "An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in one process, without a virtual machine, on Windows, Linux and in the browser. | Language: Rust"
     },
     {
      "title": "everettjf/PocketNT",
-     "value": "4,884 stars",
+     "value": "4,888 stars",
      "bar": 56,
      "url": "https://github.com/everettjf/PocketNT",
      "text": "Run Windows programs on Android without a virtual machine: ARM64 natively, x64 and 32-bit x86 with Windows' own translator. A user-mode NT kernel. | Language: C++"
     },
     {
      "title": "DeadInternetStudios/wet-pixels",
-     "value": "4,721 stars",
+     "value": "4,744 stars",
      "bar": 54,
      "url": "https://github.com/DeadInternetStudios/wet-pixels",
      "text": "Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engine, with real-time 3D lighting and weather in Godot. | Language: Python"
     },
     {
      "title": "NarYuki/Droidmony",
-     "value": "3,523 stars",
+     "value": "3,529 stars",
      "bar": 40,
      "url": "https://github.com/NarYuki/Droidmony",
      "text": "HarmonyOS as an ordinary app on arm64 Android phones: no VM, no root | Language: Kotlin"
     },
     {
      "title": "constantterm/gln",
-     "value": "3,085 stars",
+     "value": "3,087 stars",
      "bar": 35,
      "url": "https://github.com/constantterm/gln",
      "text": "Language: Lean"
@@ -496,17 +496,94 @@
     },
     {
      "title": "mino-minomushi/NatuPy",
-     "value": "2,167 stars",
+     "value": "2,177 stars",
      "bar": 25,
      "url": "https://github.com/mino-minomushi/NatuPy",
      "text": "自然な乳揺れを、科学する。Natural Breast Motion Physics in Python | Language: Python"
     },
     {
      "title": "andrew-babo/gflow4ai",
-     "value": "2,166 stars",
+     "value": "2,165 stars",
      "bar": 25,
      "url": "https://github.com/andrew-babo/gflow4ai",
      "text": "GFlow for AI Agents — a free, open-source Windows studio that lets Claude, ChatGPT, Cursor or any MCP/REST agent create images and videos with your own Google Flow accounts. | Language: TypeScript"
+    }
+   ]
+  },
+  {
+   "name": "Product Hunt",
+   "note": "Most voted launches of the past 7 days on Product Hunt. Worldwide, not just Canada.",
+   "linkText": "Open on Product Hunt",
+   "items": [
+    {
+     "title": "Claude Saved Logins",
+     "value": "291 votes",
+     "bar": 100,
+     "url": "https://www.producthunt.com/products/claude",
+     "text": "Let Claude sign in to websites and keep working for you | 10 comments"
+    },
+    {
+     "title": "Google Flow Agent",
+     "value": "273 votes",
+     "bar": 94,
+     "url": "https://www.producthunt.com/products/google-flow",
+     "text": "Make a 60-second video with voice and music in one chat | 8 comments"
+    },
+    {
+     "title": "AI Engineering from Scratch",
+     "value": "266 votes",
+     "bar": 91,
+     "url": "https://www.producthunt.com/products/ai-engineering-from-scratch",
+     "text": "From neural nets to production AI in 542 free lessons | 22 comments"
+    },
+    {
+     "title": "Conjuro",
+     "value": "259 votes",
+     "bar": 89,
+     "url": "https://www.producthunt.com/products/conjuro",
+     "text": "Client calls to tasks to invoices, nothing goes unbilled | 60 comments"
+    },
+    {
+     "title": "Product Hunt Wrapped 2026",
+     "value": "255 votes",
+     "bar": 88,
+     "url": "https://www.producthunt.com/products/product-hunt-wrapped-2025",
+     "text": "Your year as a maker on Product Hunt, as a story | 24 comments"
+    },
+    {
+     "title": "Firecrawl People Search",
+     "value": "251 votes",
+     "bar": 86,
+     "url": "https://www.producthunt.com/products/extract-by-firecrawl",
+     "text": "Search 250M+ people directly in ChatGPT and Claude | 28 comments"
+    },
+    {
+     "title": "Dingbat",
+     "value": "246 votes",
+     "bar": 85,
+     "url": "https://www.producthunt.com/products/dingbat",
+     "text": "A free Mac widget that tells you which app just dinged | 31 comments"
+    },
+    {
+     "title": "T3 Code v0.1.18",
+     "value": "242 votes",
+     "bar": 83,
+     "url": "https://www.producthunt.com/products/t3-code",
+     "text": "Run all your coding agents from one open source app | 15 comments"
+    },
+    {
+     "title": "Second Brain for AI 4.2",
+     "value": "238 votes",
+     "bar": 82,
+     "url": "https://www.producthunt.com/products/second-brain-cloudflare",
+     "text": "One open-source memory for Claude, ChatGPT and Cursor | 48 comments"
+    },
+    {
+     "title": "Blood Browser",
+     "value": "209 votes",
+     "bar": 72,
+     "url": "https://www.producthunt.com/products/blood-browser",
+     "text": "A 26 MB headless browser written from scratch in Blood | 14 comments"
     }
    ]
   }
