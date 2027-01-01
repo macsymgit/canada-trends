@@ -15,7 +15,7 @@
   header, main, footer { max-width: 1480px; margin: auto; padding: 0 clamp(16px, 3vw, 40px); }
   header { padding-top: clamp(28px, 4vw, 52px); padding-bottom: 28px; display: flex; flex-wrap: wrap; gap: 16px 32px;
     align-items: end; justify-content: space-between; }
-  h1, h2, .lead-title { font-family: "Segoe UI Variable Display", "SF Pro Display", system-ui, sans-serif; }
+  h1, h2 { font-family: "Segoe UI Variable Display", "SF Pro Display", system-ui, sans-serif; }
   h1 { margin: 0; font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 800; line-height: 1; letter-spacing: -.045em; }
   #updated { margin: 12px 0 0; color: var(--soft); }
   label { color: var(--soft); }
@@ -36,14 +36,10 @@
   [data-site="Hacker News"] { --c: #ffb52e; --on: #0f1a33; }
   [data-site="GitHub"] { --c: #17704a; }
 
-  .lead { display: flex; flex-direction: column; background: var(--c); color: var(--on); border-radius: 22px; padding: 22px; }
-  h2 { margin: 0; font-size: 1.15rem; font-weight: 700; }
-  .note { margin: 2px 0 32px; font-size: .875rem; }
-  .lead-rank { margin: auto 0 4px; font-weight: 600; }
-  .lead-title { margin: 0 0 12px; font-size: clamp(1.5rem, 2vw, 1.9rem); font-weight: 750; line-height: 1.12; letter-spacing: -.025em;
-    overflow-wrap: anywhere; text-wrap: balance; }
-  .lead-text { margin: 0 0 12px; font-size: .9rem; }
-  .lead a { color: inherit; font-weight: 600; align-self: start; }
+  .lead { display: flex; flex-direction: column; background: var(--c); color: var(--on); border-radius: 16px; padding: 14px 12px; }
+  h2 { margin: 0; font-size: 1.05rem; font-weight: 700; }
+  .note { margin: 0 0 12px; font-size: .8125rem; }
+  .lead ol { margin-top: auto; }
 
   ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; align-content: start; }
   /* The fill behind each row shows its size next to number 1. */
@@ -60,9 +56,15 @@
   .more { padding: 6px 12px 12px calc(1.6rem + 20px); font-size: .92rem; }
   .more p { margin: 0 0 6px; color: var(--soft); }
   .more a { color: var(--accent); font-weight: 600; }
+  .lead summary { padding: 0; background: none; }
+  .lead .title { font-size: 1.1rem; font-weight: 700; line-height: 1.2; }
+  /* Tiles in a row share one height, so a long title would stretch them all. Opening it shows the rest. */
+  .lead details:not([open]) .title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .lead :is(.rank, .value, .more p, .more a) { color: inherit; }
+  .lead .more { padding: 8px 0 0 calc(1.6rem + 8px); }
   footer a { color: inherit; }
   :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-  .lead :focus-visible { outline-color: var(--on); border-radius: 4px; }
+  .lead :focus-visible { outline-color: var(--on); }
   footer { padding-top: 48px; padding-bottom: 48px; color: var(--soft); font-size: .875rem; }
   footer p { max-width: 80ch; }
   @media (prefers-reduced-motion: reduce) { summary { animation: none; } }
@@ -88,25 +90,12 @@
     if (!res.ok) throw new Error(`${path}: ${res.status}`)
     return res.json()
   }
-  const link = (item, text) => Object.assign(el('a', '', text), { href: item.url, target: '_blank', rel: 'noopener' })
-
-  function lead(list) {
-    const div = el('div', 'lead'), [first] = list.items
-    div.append(el('h2', '', list.name), el('p', 'note', list.note))
-    if (first) {
-      div.append(el('p', 'lead-rank', ['No. 1', first.value].filter(Boolean).join(', ')), el('p', 'lead-title', first.title))
-      if (first.text) div.append(el('p', 'lead-text', first.text))
-      div.append(link(first, list.linkText))
-    }
-    return div
-  }
-
   function topic(item, rank, linkText) {
     const li = el('li'), details = el('details'), summary = el('summary'), more = el('div', 'more')
     if (item.bar) summary.style.setProperty('--size', `${item.bar}%`)
     summary.append(el('span', 'rank', rank), el('span', 'title', item.title), el('span', 'value', item.value))
     if (item.text) more.append(el('p', '', item.text))
-    more.append(link(item, linkText))
+    more.append(Object.assign(el('a', '', linkText), { href: item.url, target: '_blank', rel: 'noopener' }))
     details.append(summary, more)
     li.append(details)
     return li
@@ -120,10 +109,13 @@
       $('youtube-terms').hidden = !showVideos
       $('updated').textContent = `Last updated ${new Date(updated).toLocaleString('en-CA', { dateStyle: 'full', timeStyle: 'short', timeZone: 'America/Toronto' })} ET`
       $('lists').replaceChildren(...lists.map(list => {
-        const section = el('section'), ol = Object.assign(el('ol'), { start: 2 })
+        const section = el('section'), lead = el('div', 'lead'), first = el('ol'), rest = Object.assign(el('ol'), { start: 2 })
         section.dataset.site = list.name
-        ol.append(...list.items.slice(1).map((item, i) => topic(item, i + 2, list.linkText)))
-        section.append(lead(list), ol)
+        const [top, ...others] = list.items.map((item, i) => topic(item, i + 1, list.linkText))
+        if (top) first.append(top)
+        rest.append(...others)
+        lead.append(el('h2', '', list.name), el('p', 'note', list.note), first)
+        section.append(lead, rest)
         return section
       }))
     } catch (err) {
