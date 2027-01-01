@@ -32,7 +32,15 @@ const fakeCall = interest => async calls => calls.map(c => c.capability === 'tre
   : c.provider === 'scrapecreators' ? { posts } : { points: [{ values: c.options.keywords.map(interest) }] })
 
 const title = s => s[0].toUpperCase() + s.slice(1)
-const fakeJson = async url => url.includes('algolia')
+// Yesterday's Wikipedia list is not out yet; the other days each list the same articles plus pages that are not articles.
+const day = n => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10).replaceAll('-', '/')
+const wikiDay = url => {
+  if (url.endsWith(day(1))) throw new Error('404')
+  const page = (article, views_ceil, project = 'en.wikipedia') => ({ article, views_ceil, project })
+  return { items: [{ articles: [page('Main_Page', 9e5), page('Special:Search', 9e5), page('Wikipédia:Accueil_principal', 9e5, 'fr.wikipedia'), page('Deaths_in_2026', 9e5),
+    page('Thank_You/en', 9e5, 'thankyou.wikipedia'), page('Dune:_Part_Three', 2000), page('Who?', 100, 'fr.wikipedia'), ...names.map(n => page(n, 200))] }] }
+}
+const fakeJson = async url => url.includes('wikimedia') ? wikiDay(url) : url.includes('algolia')
   ? { hits: names.map((n, i) => ({ title: n, points: i + 1, objectID: `${i}`, num_comments: 2, url: i ? 'https://www.example.com/a' : undefined })) }
   : { items: names.slice(0, 10).map((n, i) => ({ full_name: `a/${n}`, stargazers_count: 100 - i, html_url: `https://github.com/a/${n}`, description: null, language: 'Go' })) }
 
@@ -51,8 +59,10 @@ test('ranks YouTube across separate calls using the shared anchor', async () => 
   assert.equal(lists[3].items.length, 10)
   assert.deepEqual(lists[3].items[0], { title: '#appleé', value: '4 days', bar: 100, url: 'https://x.com/search?q=%23apple%C3%A9' })
   assert.equal(lists[3].items[1].bar, 25)
-  assert.deepEqual([lists[4].items[0].title, lists[4].items[0].text], ['lemon', '2 comments, from example.com'])
-  assert.deepEqual([lists[5].items[0].title, lists[5].items[0].text], ['a/apple', 'Language: Go'])
+  assert.deepEqual(lists[4].items[0], { title: 'Dune: Part Three', value: '14,000 views', bar: 100, url: 'https://en.wikipedia.org/wiki/Dune%3A_Part_Three' })
+  assert.deepEqual(lists[4].items.slice(1).map(i => i.title), names.slice(0, 9))
+  assert.deepEqual([lists[5].items[0].title, lists[5].items[0].text], ['lemon', '2 comments, from example.com'])
+  assert.deepEqual([lists[6].items[0].title, lists[6].items[0].text], ['a/apple', 'Language: Go'])
 })
 
 test('a failing or short site does not block the others', async t => {
@@ -60,11 +70,11 @@ test('a failing or short site does not block the others', async t => {
   const filled = ({ lists }) => lists.filter(l => l.items.length).map(l => l.name)
   const good = fakeCall(() => 5)
   const down = async () => { throw new Error('down') }
-  assert.deepEqual(filled(await scan(good, fakeJson, fakeText)), ['Google', 'YouTube', 'Reddit', 'X', 'Hacker News', 'GitHub'])
-  assert.deepEqual(filled(await scan(fakeCall((k, i) => (i ? 5 : 0)), fakeJson, fakeText)), ['Google', 'Reddit', 'X', 'Hacker News', 'GitHub'])
-  assert.deepEqual(filled(await scan(fakeCall((k, i) => (i > 1 ? 0 : 5)), fakeJson, fakeText)), ['Google', 'Reddit', 'X', 'Hacker News', 'GitHub'])
+  assert.deepEqual(filled(await scan(good, fakeJson, fakeText)), ['Google', 'YouTube', 'Reddit', 'X', 'Wikipedia', 'Hacker News', 'GitHub'])
+  assert.deepEqual(filled(await scan(fakeCall((k, i) => (i ? 5 : 0)), fakeJson, fakeText)), ['Google', 'Reddit', 'X', 'Wikipedia', 'Hacker News', 'GitHub'])
+  assert.deepEqual(filled(await scan(fakeCall((k, i) => (i > 1 ? 0 : 5)), fakeJson, fakeText)), ['Google', 'Reddit', 'X', 'Wikipedia', 'Hacker News', 'GitHub'])
   assert.deepEqual(filled(await scan(good, down, down)), ['Google', 'YouTube', 'Reddit'])
-  assert.deepEqual(filled(await scan(down, fakeJson, fakeText)), ['X', 'Hacker News', 'GitHub'])
+  assert.deepEqual(filled(await scan(down, fakeJson, fakeText)), ['X', 'Wikipedia', 'Hacker News', 'GitHub'])
   await assert.rejects(scan(down, down, down), /Every site failed/)
 })
 

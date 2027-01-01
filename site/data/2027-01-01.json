@@ -290,6 +290,73 @@
    ]
   },
   {
+   "name": "Wikipedia",
+   "note": "Most read articles in Canada over 7 days, in any language.",
+   "linkText": "Read on Wikipedia",
+   "items": [
+    {
+     "title": "Werwulf",
+     "value": "128,300 views",
+     "bar": 100,
+     "url": "https://en.wikipedia.org/wiki/Werwulf"
+    },
+    {
+     "title": "Avengers: Doomsday",
+     "value": "119,300 views",
+     "bar": 93,
+     "url": "https://en.wikipedia.org/wiki/Avengers%3A_Doomsday"
+    },
+    {
+     "title": "Harry Potter (TV series)",
+     "value": "111,100 views",
+     "bar": 87,
+     "url": "https://en.wikipedia.org/wiki/Harry_Potter_(TV_series)"
+    },
+    {
+     "title": "Gerard Gallant",
+     "value": "100,200 views",
+     "bar": 78,
+     "url": "https://en.wikipedia.org/wiki/Gerard_Gallant"
+    },
+    {
+     "title": "Clint Eastwood",
+     "value": "79,000 views",
+     "bar": 62,
+     "url": "https://en.wikipedia.org/wiki/Clint_Eastwood"
+    },
+    {
+     "title": "The Further Mis-Adventures of Cliff Booth",
+     "value": "64,200 views",
+     "bar": 50,
+     "url": "https://en.wikipedia.org/wiki/The_Further_Mis-Adventures_of_Cliff_Booth"
+    },
+    {
+     "title": "Dune: Part Three",
+     "value": "56,700 views",
+     "bar": 44,
+     "url": "https://en.wikipedia.org/wiki/Dune%3A_Part_Three"
+    },
+    {
+     "title": "King (2026 film)",
+     "value": "54,300 views",
+     "bar": 42,
+     "url": "https://en.wikipedia.org/wiki/King_(2026_film)"
+    },
+    {
+     "title": "Killing of JonBenét Ramsey",
+     "value": "40,900 views",
+     "bar": 32,
+     "url": "https://en.wikipedia.org/wiki/Killing_of_JonBen%C3%A9t_Ramsey"
+    },
+    {
+     "title": "2027 World Junior Ice Hockey Championships",
+     "value": "40,500 views",
+     "bar": 32,
+     "url": "https://en.wikipedia.org/wiki/2027_World_Junior_Ice_Hockey_Championships"
+    }
+   ]
+  },
+  {
    "name": "Hacker News",
    "note": "Most upvoted stories of the past 7 days. Worldwide, not just Canada.",
    "linkText": "Open on Hacker News",

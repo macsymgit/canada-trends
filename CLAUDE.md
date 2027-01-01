@@ -43,7 +43,7 @@ So the "YouTube" list is a re-ranking of Google's topics, not YouTube's own tren
 
 ## Adding a site
 
-Prefer free sources; Etsy is still planned. Write a function in `scan.mjs` that returns `{ note, linkText, items }` and add it to `sites` in `scan()`. The page renders it without changes, but also:
+Prefer free sources and read their terms first. Etsy was checked and left out; `README.md` says why. Write a function in `scan.mjs` that returns `{ note, linkText, items }` and add it to `sites` in `scan()`. The page renders it without changes, but also:
 
 - Update the tests: they index `lists[n]` by position and assert the exact site names. A new Firecrawl provider needs a case in both fake `call` functions.
 - Give it a colour in `site/index.html` with a `[data-site="Name"]` rule, and add it to the data sources in the footer.

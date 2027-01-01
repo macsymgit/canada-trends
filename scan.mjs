@@ -143,6 +143,33 @@ async function xList(getText) {
   }
 }
 
+// "Special:Search" is not an article, but "Dune:_Part_Three" is: only article titles have a space after the colon.
+const isArticle = ({ project, article }) => /^[a-z]{2,3}\.wikipedia$/.test(project) && !/^(Main_Page$|Deaths_in_\d|[^:]+:[^_])/.test(article)
+
+async function wikipediaList(getJson) {
+  // Yesterday's list can be late, so ask for 8 days and use the latest 7.
+  const days = Array.from({ length: 8 }, (_, i) => new Date(Date.now() - (i + 1) * WEEK_MS / 7).toISOString().slice(0, 10).replaceAll('-', '/'))
+  const results = await Promise.allSettled(days.map(d => getJson(`https://wikimedia.org/api/rest_v1/metrics/pageviews/top-per-country/${GEO}/all-access/${d}`)))
+  const found = results.filter(r => r.status === 'fulfilled').slice(0, 7)
+  if (found.length < 7) throw new Error(`only ${found.length} of 7 days found: ${results.find(r => r.reason).reason}`)
+  const views = new Map()
+  for (const a of found.flatMap(r => r.value.items[0].articles).filter(isArticle)) {
+    const url = `https://${a.project}.org/wiki/${encodeURIComponent(a.article)}`
+    views.set(url, { title: a.article.replaceAll('_', ' '), total: (views.get(url)?.total ?? 0) + a.views_ceil })
+  }
+  const top = [...views].sort(([, a], [, b]) => b.total - a.total).slice(0, TOP)
+  return {
+    note: 'Most read articles in Canada over 7 days, in any language.',
+    linkText: 'Read on Wikipedia',
+    items: top.map(([url, { title, total }]) => ({
+      title,
+      value: `${total.toLocaleString('en-CA')} views`,
+      bar: barFor(total, top[0][1].total),
+      url,
+    })),
+  }
+}
+
 async function hackerNewsList(getJson) {
   const since = Math.floor((Date.now() - WEEK_MS) / 1000)
   const { hits } = await getJson(`https://hn.algolia.com/api/v1/search?${new URLSearchParams({ tags: 'story', numericFilters: `created_at_i>${since}`, hitsPerPage: 50 })}`)
@@ -185,6 +212,7 @@ export async function scan(call, getJson, getText) {
     YouTube: topics.then(t => youtubeList(t, call)),
     Reddit: redditList(call),
     X: xList(getText),
+    Wikipedia: wikipediaList(getJson),
     'Hacker News': hackerNewsList(getJson),
     GitHub: githubList(getJson),
   }
