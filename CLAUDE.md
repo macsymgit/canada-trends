@@ -1,0 +1,56 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+Static page of weekly top 10 trends for Canada, live at https://macsymgit.github.io/canada-trends/. Plain Node 22+ ES modules and one HTML file: no dependencies, no `package.json`, no build step, no linter.
+
+## Commands
+
+    node --test                                        # all tests, no network or keys needed
+    node --test --test-name-pattern="merges repeats"   # one test
+    FIRECRAWL_API_KEY=... node scan.mjs                # real scan: spends about 36 Firecrawl credits, writes site/data/
+    YOUTUBE_API_KEY=... node videos.mjs                # writes site/data/videos.json
+    npx serve site                                     # preview the page (it uses fetch, so file:// does not work)
+
+To preview the YouTube videos list without a key, save https://macsymgit.github.io/canada-trends/data/videos.json as `site/data/videos.json` (git-ignored).
+
+## Publishing
+
+`.github/workflows/weekly.yml` is the only deploy path, and every run tests, runs `videos.mjs` and publishes `site/`.
+
+- **Push to `main`**: goes live immediately. It does not scan, so it costs no credits.
+- **Monday schedule or `gh workflow run weekly.yml`**: also runs `scan.mjs`, which spends credits, and commits the new data to `main`. Pull before you work.
+
+API keys exist only as GitHub secrets: `FIRECRAWL_API_KEY`, `FIRECRAWL_API_URL` (optional custom server), `YOUTUBE_API_KEY`. An unset secret arrives as an empty string, not undefined.
+
+## Architecture
+
+Two scripts write JSON, and `site/index.html` renders it in the browser. They are separate because their data has different storage rules:
+
+- **`scan.mjs`** writes `site/data/<date>.json` and `index.json` (the list of weeks, newest first). These are committed and kept as the archive behind the week picker.
+- **`videos.mjs`** writes `site/data/videos.json`. YouTube's policies forbid keeping this data over 30 days, so never commit or archive it. The page shows it only on the newest week and hides it once it is 30 days old. The YouTube terms text in the footer must appear whenever the list does.
+
+Both produce the same list shape, which is the contract with the page: `{ name, note, linkText, items: [{ title, value, bar, url, text }] }`. `value`, `bar` (1-100, relative to number 1) and `text` are optional.
+
+`scan(call, getJson)` takes its network functions as arguments, which is how the tests fake them. `call` runs a batch of Firecrawl data-provider requests (`POST /v2/scrape` with an `alexandria` body); `getJson` is for free public APIs. Sites run in parallel and are isolated: one that fails or returns fewer than 10 items becomes an empty "Could not be updated this week." list, and the scan throws only if every site fails.
+
+Google and YouTube share one pipeline:
+
+1. `mergeTopics` collapses Google's many entries for one story. `nameTopic` gives each topic a `title` to show and a `keyword` to measure on YouTube, which can differ.
+2. The top 24 topics are scored by YouTube search interest in groups of 4, because a call takes at most 5 keywords. Scores from separate calls are not comparable, so each call includes the `ANCHOR` term and scores are divided by it.
+
+So the "YouTube" list is a re-ranking of Google's topics, not YouTube's own trending list, and the page must keep saying so.
+
+## Adding a site
+
+Prefer free sources; Etsy and X are still planned. Write a function in `scan.mjs` that returns `{ note, linkText, items }` and add it to `sites` in `scan()`. The page renders it without changes, but also:
+
+- Update the tests: they index `lists[n]` by position and assert the exact site names. A new Firecrawl provider needs a case in both fake `call` functions.
+- Give it a colour in `site/index.html` with a `[data-site="Name"]` rule, and add it to the data sources in the footer.
+- Update the credit cost in `README.md` if it uses Firecrawl.
+
+The Reddit list comes from a third-party provider because Reddit closed its free feeds. Publish only titles, scores, comment counts and links, never usernames or post text.
+
+## Page layout
+
+Each board is a `section` spanning two rows of the `main` grid through `subgrid`, so the coloured number 1 tiles in a row share one height. Anything that makes one tile taller stretches its neighbours; that is why closed number 1 titles are cut to two lines.
