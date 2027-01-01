@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canada Top 10 Trends</title>
+<meta name="description" content="The top 10 trending topics in Canada, updated every Monday.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><rect width='10' height='10' fill='%23c8102e'/><path d='M2 7l2-3 2 2 2-4' stroke='white' fill='none'/></svg>">
+<style>
+  :root { color-scheme: light dark; --bg: light-dark(#f6f7f8, #14171a); --card: light-dark(#fff, #1d2125);
+    --ink: light-dark(#16191c, #eceff1); --soft: light-dark(#59626a, #a3adb5); --line: light-dark(#dfe3e6, #30363c);
+    --red: light-dark(#c8102e, #ff6b7d); --bar: light-dark(#f3c9cf, #6b2a34); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 system-ui, sans-serif; }
+  header, main, footer { max-width: 1120px; margin: auto; padding: 0 20px; }
+  header { padding-top: 40px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between;
+    padding-bottom: 20px; }
+  h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 2.8rem); line-height: 1.05; letter-spacing: -.03em; }
+  h1 span { color: var(--red); }
+  #updated { margin: 8px 0 0; color: var(--soft); }
+  select { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+  main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px; align-items: start; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+  h2 { margin: 0; font-size: 1.35rem; }
+  .note { margin: 4px 0 12px; color: var(--soft); font-size: .88rem; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li { border-top: 1px solid var(--line); }
+  summary { display: grid; grid-template-columns: 2rem 1fr auto; gap: 2px 8px; align-items: baseline; padding: 10px 0; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover .title { color: var(--red); }
+  :focus-visible { outline: 2px solid var(--red); outline-offset: 2px; border-radius: 4px; }
+  .rank { font-weight: 700; color: var(--red); font-variant-numeric: tabular-nums; }
+  .title { font-weight: 600; overflow-wrap: anywhere; }
+  .value { color: var(--soft); font-size: .85rem; }
+  .bar { grid-column: 2 / -1; height: 5px; border-radius: 3px; background: var(--bar); }
+  .more { padding: 0 0 14px 2.5rem; font-size: .92rem; }
+  .more p { margin: 0 0 6px; color: var(--soft); }
+  a { color: var(--red); }
+  footer { padding-top: 24px; padding-bottom: 40px; color: var(--soft); font-size: .85rem; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Canada <span>Top 10</span> Trends</h1>
+    <p id="updated" role="status">Loading…</p>
+  </div>
+  <label>Week of <select id="week"></select></label>
+</header>
+<main id="lists"></main>
+<footer>Updated every Monday. Select a topic to see related searches. Data: Google Trends via Firecrawl.</footer>
+<script type="module">
+  const $ = id => document.getElementById(id)
+  const el = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls ?? '', textContent: text ?? '' })
+  const getJson = async path => {
+    const res = await fetch(path, { cache: 'no-cache' })
+    if (!res.ok) throw new Error(`${path}: ${res.status}`)
+    return res.json()
+  }
+  // "nfl" -> "NFL", "harry potter" -> "Harry Potter"
+  const nice = s => s.split(' ').map(w => w === 'vs' ? w : /^[b-df-hj-np-tv-xz]{2,4}$/.test(w) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1)).join(' ')
+
+  function topic(item, rank, site) {
+    const details = el('details'), summary = el('summary'), bar = el('div', 'bar'), more = el('div', 'more')
+    bar.style.width = `${item.bar}%`
+    summary.append(el('span', 'rank', rank), el('span', 'title', nice(item.title)), el('span', 'value', item.value), bar)
+    if (item.related.length) more.append(el('p', '', `Related: ${item.related.join(', ')}`))
+    more.append(Object.assign(el('a', '', `Search on ${site}`), { href: item.url, target: '_blank', rel: 'noopener' }))
+    details.append(summary, more)
+    const li = el('li')
+    li.append(details)
+    return li
+  }
+
+  async function show(week) {
+    try {
+      const { updated, lists } = await getJson(`data/${week}.json`)
+      $('updated').textContent = `Last updated ${new Date(updated).toLocaleString('en-CA', { dateStyle: 'full', timeStyle: 'short', timeZone: 'America/Toronto' })} ET`
+      $('lists').replaceChildren(...lists.map(list => {
+        const section = el('section'), ol = el('ol')
+        ol.append(...list.items.map((item, i) => topic(item, i + 1, list.name)))
+        section.append(el('h2', '', list.name), el('p', 'note', list.note), ol)
+        return section
+      }))
+    } catch (err) {
+      console.error(err)
+      $('lists').replaceChildren()
+      $('updated').textContent = 'Could not load this list. Please try again later.'
+    }
+  }
+
+  try {
+    const weeks = await getJson('data/index.json')
+    $('week').append(...weeks.map(w => new Option(new Date(`${w}T12:00`).toLocaleDateString('en-CA', { dateStyle: 'medium' }), w)))
+    $('week').onchange = e => show(e.target.value)
+    await show(weeks[0])
+  } catch (err) {
+    console.error(err)
+    $('updated').textContent = 'No lists published yet.'
+  }
+</script>
+</body>
+</html>

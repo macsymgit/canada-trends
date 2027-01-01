@@ -1,0 +1,276 @@
+{
+ "updated": "2027-01-01T12:52:24.800Z",
+ "lists": [
+  {
+   "id": "google",
+   "name": "Google",
+   "note": "Biggest rising searches in Canada over the past 7 days.",
+   "items": [
+    {
+     "title": "new year's eve",
+     "value": "500,000+ searches",
+     "bar": 100,
+     "url": "https://www.google.com/search?q=new+year%27s+eve&gl=ca",
+     "related": [
+      "happy new year 2027",
+      "happy new year",
+      "happy new year 2027 images",
+      "fireworks",
+      "new year's eve 2027",
+      "what time is it in new york"
+     ]
+    },
+    {
+     "title": "cuba strikes",
+     "value": "500,000+ searches",
+     "bar": 100,
+     "url": "https://www.google.com/search?q=cuba+strikes&gl=ca",
+     "related": [
+      "cuba news",
+      "airstrike",
+      "cuba",
+      "united kingdom",
+      "us cuba",
+      "us attacks cuba"
+     ]
+    },
+    {
+     "title": "world juniors",
+     "value": "200,000+ searches",
+     "bar": 40,
+     "url": "https://www.google.com/search?q=world+juniors&gl=ca",
+     "related": [
+      "canada world juniors",
+      "world juniors 2027 schedule",
+      "canada vs czechia",
+      "junior hockey schedule",
+      "world juniors standings",
+      "canada vs czechia score"
+     ]
+    },
+    {
+     "title": "90 million lottery winner canada",
+     "value": "100,000+ searches",
+     "bar": 20,
+     "url": "https://www.google.com/search?q=90+million+lottery+winner+canada&gl=ca",
+     "related": [
+      "lotto max december 29 results",
+      "90 million lotto max winner",
+      "lotto max winner",
+      "who won the 90 million lotto max"
+     ]
+    },
+    {
+     "title": "nikita kucherov",
+     "value": "100,000+ searches",
+     "bar": 20,
+     "url": "https://www.google.com/search?q=nikita+kucherov&gl=ca",
+     "related": [
+      "kucherov",
+      "toronto maple leafs nikita kucherov",
+      "kucherov suspension",
+      "tampa bay lightning nikita kucherov",
+      "kucherov maple leafs trade rumors",
+      "what did nikita kucherov do"
+     ]
+    },
+    {
+     "title": "gerard gallant",
+     "value": "100,000+ searches",
+     "bar": 20,
+     "url": "https://www.google.com/search?q=gerard+gallant&gl=ca",
+     "related": [
+      "maple leafs vs kings",
+      "toronto maple leafs vs los angeles kings",
+      "leafs game",
+      "maple leafs – kings",
+      "leafs",
+      "alex laferriere"
+     ]
+    },
+    {
+     "title": "winter",
+     "value": "100,000+ searches",
+     "bar": 20,
+     "url": "https://www.google.com/search?q=winter&gl=ca",
+     "related": [
+      "california storms flooding",
+      "blizzard",
+      "fireworks near me tonight",
+      "california weather"
+     ]
+    },
+    {
+     "title": "maple leafs vs canadiens",
+     "value": "100,000+ searches",
+     "bar": 20,
+     "url": "https://www.google.com/search?q=maple+leafs+vs+canadiens&gl=ca",
+     "related": [
+      "maple leafs – canadiens",
+      "mike matheson",
+      "lane hutson",
+      "habs game",
+      "maple leafs c. canadiens",
+      "dobes"
+     ]
+    },
+    {
+     "title": "best buy",
+     "value": "100,000+ searches",
+     "bar": 20,
+     "url": "https://www.google.com/search?q=best+buy&gl=ca",
+     "related": []
+    },
+    {
+     "title": "nfl",
+     "value": "100,000+ searches",
+     "bar": 20,
+     "url": "https://www.google.com/search?q=nfl&gl=ca",
+     "related": [
+      "nfl scores",
+      "seahawks",
+      "seattle seahawks",
+      "rams",
+      "seahawks standings",
+      "nfl playoff picture"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "youtube",
+   "name": "YouTube",
+   "note": "This week's big Google topics, ranked by how much Canadians searched for them on YouTube. Not YouTube's own trending list.",
+   "items": [
+    {
+     "title": "cuba strikes",
+     "bar": 100,
+     "url": "https://www.youtube.com/results?search_query=cuba+strikes",
+     "related": [
+      "cuba news",
+      "airstrike",
+      "cuba",
+      "united kingdom",
+      "us cuba",
+      "us attacks cuba"
+     ]
+    },
+    {
+     "title": "new years countdown",
+     "bar": 98,
+     "url": "https://www.youtube.com/results?search_query=new+years+countdown",
+     "related": [
+      "countdown to 2027",
+      "new year countdown",
+      "countdown",
+      "nye countdown",
+      "new years count down",
+      "new year's countdown"
+     ]
+    },
+    {
+     "title": "harry potter",
+     "bar": 67,
+     "url": "https://www.youtube.com/results?search_query=harry+potter",
+     "related": [
+      "exact time",
+      "boycott",
+      "harry potter show",
+      "new harry potter",
+      "dominic mclaughlin",
+      "harry potter cast"
+     ]
+    },
+    {
+     "title": "winter",
+     "bar": 44,
+     "url": "https://www.youtube.com/results?search_query=winter",
+     "related": [
+      "california storms flooding",
+      "blizzard",
+      "fireworks near me tonight",
+      "california weather"
+     ]
+    },
+    {
+     "title": "new year's eve",
+     "bar": 43,
+     "url": "https://www.youtube.com/results?search_query=new+year%27s+eve",
+     "related": [
+      "happy new year 2027",
+      "happy new year",
+      "happy new year 2027 images",
+      "fireworks",
+      "new year's eve 2027",
+      "what time is it in new york"
+     ]
+    },
+    {
+     "title": "world juniors",
+     "bar": 30,
+     "url": "https://www.youtube.com/results?search_query=world+juniors",
+     "related": [
+      "canada world juniors",
+      "world juniors 2027 schedule",
+      "canada vs czechia",
+      "junior hockey schedule",
+      "world juniors standings",
+      "canada vs czechia score"
+     ]
+    },
+    {
+     "title": "nfl",
+     "bar": 26,
+     "url": "https://www.youtube.com/results?search_query=nfl",
+     "related": [
+      "nfl scores",
+      "seahawks",
+      "seattle seahawks",
+      "rams",
+      "seahawks standings",
+      "nfl playoff picture"
+     ]
+    },
+    {
+     "title": "oilers vs bruins",
+     "bar": 14,
+     "url": "https://www.youtube.com/results?search_query=oilers+vs+bruins",
+     "related": [
+      "edmonton oilers vs boston bruins",
+      "oilers – bruins",
+      "oilers game tonight",
+      "justin brazeau",
+      "oilers",
+      "boston bruins"
+     ]
+    },
+    {
+     "title": "rogers security breach",
+     "bar": 9,
+     "url": "https://www.youtube.com/results?search_query=rogers+security+breach",
+     "related": [
+      "rogers cybersecurity breach",
+      "rogers",
+      "rogers cyber attack",
+      "rogers data breach",
+      "rogers hacked",
+      "cyber incident"
+     ]
+    },
+    {
+     "title": "nikita kucherov",
+     "bar": 5,
+     "url": "https://www.youtube.com/results?search_query=nikita+kucherov",
+     "related": [
+      "kucherov",
+      "toronto maple leafs nikita kucherov",
+      "kucherov suspension",
+      "tampa bay lightning nikita kucherov",
+      "kucherov maple leafs trade rumors",
+      "what did nikita kucherov do"
+     ]
+    }
+   ]
+  }
+ ]
+}
