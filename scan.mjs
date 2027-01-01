@@ -283,6 +283,8 @@ export function summarize(lists, previous = []) {
 
 const AI_RULES = `You write the short summary at the top of a web page that shows Canada's weekly top 10 trends.
 Write 2 to 4 plain sentences, 90 words at most, in neutral Canadian English.
+Start with the topics in the checked facts, if there are any: comparing the lists is what makes this page different. Then add what led the other lists.
+Give the exact rank with each claim, such as "#2 on Google". Say that something led or topped a list only if it is #1, and never skip a rank when you name the top few.
 Use only the names and numbers you are given. You see only titles, so never say or guess why something is trending, and never add background, opinions or names.
 A Reddit title is someone's post, not a fact: say that it was a top post on r/canada.
 The YouTube list is Google's topics ranked by YouTube searches, so do not present the two as separate proof.
