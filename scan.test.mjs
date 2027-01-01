@@ -46,7 +46,8 @@ test('ranks YouTube across separate calls using the shared anchor', async () => 
   assert.deepEqual([lists[3].items[0].title, lists[3].items[0].text], ['a/apple', 'Language: Go'])
 })
 
-test('a failing or short site does not block the others', async () => {
+test('a failing or short site does not block the others', async t => {
+  t.mock.method(console, 'log', () => {}) // GitHub would show these expected warnings as real ones
   const filled = ({ lists }) => lists.filter(l => l.items.length).map(l => l.name)
   const good = fakeCall(() => 5)
   const down = async () => { throw new Error('down') }
