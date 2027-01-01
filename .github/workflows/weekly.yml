@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: '0 12 * * 1' # Mondays 12:00 UTC = 7 AM Eastern (8 AM in summer)
   workflow_dispatch:
+    inputs:
+      summary_only:
+        description: Only write the newest week's summary again. Does not scan, so it spends no Firecrawl credits.
+        type: boolean
   push:
     branches: [main]
 
@@ -30,8 +34,11 @@ jobs:
           FIRECRAWL_API_URL: ${{ secrets.FIRECRAWL_API_URL }}
           GITHUB_TOKEN: ${{ github.token }}
           PRODUCTHUNT_TOKEN: ${{ secrets.PRODUCTHUNT_TOKEN }}
+          AI_API_URL: ${{ secrets.AI_API_URL }}
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          AI_MODEL: ${{ secrets.AI_MODEL }}
         run: |
-          node scan.mjs
+          node scan.mjs ${{ inputs.summary_only && '--summary' || '' }}
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add site/data

@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { nameTopic, mergeTopics, scan, summarize } from './scan.mjs'
+import { nameTopic, mergeTopics, scan, summarize, writeSummary } from './scan.mjs'
 import { videoList } from './videos.mjs'
 
 const trend = (term, search_volume, related_queries = []) => ({ term, search_volume, related_queries })
@@ -110,4 +110,23 @@ test('sums up the topics on more than one list', () => {
   assert.equal(summarize(lists), text)
   assert.equal(summarize(lists, [list('Google', 'New Years Eve', 'Best Buy')]), `${text} Still in Google's top 10 since the last update: Best Buy and New Year's Eve.`)
   assert.equal(summarize([list('Google', 'Best Buy'), list('YouTube', 'Best Buy'), list('Reddit')]), '')
+})
+
+test('uses the AI summary only when it is available and passes the checks', async t => {
+  t.mock.method(console, 'log', () => {})
+  const items = (...titles) => titles.map(title => ({ title, value: '500,000+ searches' }))
+  const lists = [{ name: 'Google', note: 'Searches.', items: items('Cuba') }, { name: 'Reddit', note: 'Posts.', items: items('Cuba news') }, { name: 'GitHub', note: 'Projects.', items: items('secret/repo') }]
+  const facts = summarize(lists)
+  assert.match(facts, /^In Canada this week, 1 topic/)
+  const withReply = reply => writeSummary(lists, undefined, async () => reply)
+
+  let sent
+  await writeSummary(lists, undefined, async (rules, data) => { sent = data; return 'Fine.' })
+  assert.ok(sent.includes('#1 Cuba (500,000+ searches)') && sent.includes(facts) && !sent.includes('secret/repo'))
+  assert.equal(await withReply('<think>It has 99 parts</think>\nCuba led with 500,000 searches.'), 'Cuba led with 500,000 searches. (Summary written by AI from the lists below.)')
+
+  assert.equal(await writeSummary(lists), facts)
+  assert.equal(await writeSummary(lists, undefined, async () => { throw new Error('offline') }), facts)
+  for (const bad of ['', undefined, 'Cuba led with 750,000 searches.', 'Cuba led and then', '**Cuba** led.', 'See https://example.com.', `${'Cuba led. '.repeat(100)}`])
+    assert.equal(await withReply(bad), facts, String(bad).slice(0, 40))
 })

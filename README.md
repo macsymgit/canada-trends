@@ -5,7 +5,7 @@
 A static page with the week's top 10 in Canada on Google, YouTube (searches and videos), Reddit (r/canada), X and Wikipedia, plus Hacker News, GitHub and Product Hunt (worldwide), updated every Monday.
 
 - `scan.mjs` gets the data and writes `site/data/<date>.json`. It needs Node 22+ and has no dependencies.
-- Each scan also saves a short summary of the topics that made more than one Canadian list. It is built by code from names and ranks, not by AI.
+- Each scan also saves a short summary of the topics that made more than one Canadian list. Code builds it from names and ranks, or an AI writes it if you set one up (see AI summary).
 - `videos.mjs` gets YouTube's most popular videos in Canada at every publish. YouTube does not allow keeping this data over 30 days, so it is not committed or archived.
 - `site/index.html` is the page. It shows whatever lists are in the data file, using `site/render.mjs`.
 - `prerender.mjs` copies `site/` to `dist/` with the newest lists written into the HTML, so search engines and AI crawlers that do not run JavaScript can read them. `dist/` is what gets published.
@@ -40,3 +40,19 @@ To use another Firecrawl server, also add a secret named `FIRECRAWL_API_URL`, su
 Write a function in `scan.mjs` that returns `{ note, linkText, items }` and add it to `sites` in `scan()`. The page shows it without changes, but give it a colour and a footer credit in `site/index.html`, and update the tests, which check the list names and order.
 
 Etsy was checked in January 2027 and left out: it has no public trending list, and the free trackers (RankHero, Podezzy, eMarketInsight) forbid scraping.
+
+## AI summary
+
+The summary at the top of the page can be written by any AI server with an OpenAI-compatible API (`/chat/completions`). Add these repository secrets:
+
+    gh secret set AI_API_URL    # base address, such as https://api.openai.com/v1
+    gh secret set AI_MODEL      # the model name, as that server spells it
+    gh secret set AI_API_KEY    # leave out if the server needs no key
+
+GitHub must be able to reach the address. To try it on the newest week without scanning, so without Firecrawl credits:
+
+    gh workflow run weekly.yml -f summary_only=true
+
+The automatic summary, built from names and ranks, is used instead when `AI_API_URL` or `AI_MODEL` is not set, when the server fails or takes over 2 minutes, or when the reply is cut off, too long, has links or formatting, or has a number that is not in the data. The run then shows a warning with the reason. To turn AI off, delete `AI_MODEL`: `gh secret delete AI_MODEL`.
+
+The checks cannot catch every mistake, such as a real number next to the wrong topic, and nobody reads the text before it is published. Only the titles, scores and notes of the five Canadian lists are sent. The sources' terms on sending titles to an AI service have not been checked.

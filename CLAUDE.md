@@ -24,7 +24,7 @@ To preview the YouTube videos list without a key, save https://macsymgit.github.
 
 `site/googlea8df2ef8d806f948.html` and the `msvalidate.01` tag in `site/index.html` prove ownership to Google Search Console and Bing Webmaster Tools. Keep them, or the site loses its verification.
 
-API keys exist only as GitHub secrets: `FIRECRAWL_API_KEY`, `FIRECRAWL_API_URL` (optional custom server), `YOUTUBE_API_KEY`, `PRODUCTHUNT_TOKEN`. An unset secret arrives as an empty string, not undefined.
+API keys exist only as GitHub secrets: `FIRECRAWL_API_KEY`, `FIRECRAWL_API_URL` (optional custom server), `YOUTUBE_API_KEY`, `PRODUCTHUNT_TOKEN`, and `AI_API_URL`, `AI_API_KEY` and `AI_MODEL` for the AI summary. An unset secret arrives as an empty string, not undefined.
 
 ## Architecture
 
@@ -37,7 +37,9 @@ Two scripts write JSON, and `site/render.mjs` turns it into HTML. They are separ
 
 Both scripts produce the same list shape, which is the contract with the page: `{ name, note, linkText, items: [{ title, value, bar, url, text }] }`. `value`, `bar` (1-100, relative to number 1) and `text` are optional.
 
-`save()` also stores a `summary` string in each week's file, written by `summarize()` in `scan.mjs`. It states only names and ranks, counts Google and YouTube as one list, uses only the Canadian lists, and never includes the YouTube videos list. It reads Google's related searches back from `text`, so keep the `Related: ` format.
+`save()` also stores a `summary` string in each week's file. `writeSummary()` asks an OpenAI-compatible server for it and falls back to `summarize()` if none is set up, the call fails or the reply fails its checks. A summary problem must never lose a scan, because the scan has already spent credits. Text from the AI must keep saying that AI wrote it. `gh workflow run weekly.yml -f summary_only=true` writes only the newest week's summary again, with no scan.
+
+`summarize()` states only names and ranks, counts Google and YouTube as one list, uses only the Canadian lists, and never includes the YouTube videos list. It reads Google's related searches back from `text`, so keep the `Related: ` format.
 
 `scan(call, getJson, getText, getLaunches)` takes its network functions as arguments, which is how the tests fake them. `call` runs a batch of Firecrawl data-provider requests (`POST /v2/scrape` with an `alexandria` body); `getJson` and `getText` are for free public APIs and pages. `getLaunches` is Product Hunt's API, and is undefined without a token, which drops that list. Sites run in parallel and are isolated: one that fails or returns fewer than 10 items becomes an empty "Could not be updated this week." list, and the scan throws only if every site fails.
 
