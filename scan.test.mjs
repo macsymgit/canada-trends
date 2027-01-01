@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { nameTopic, mergeTopics, scan, summarize, writeSummary } from './scan.mjs'
+import { readFile } from 'node:fs/promises'
+import { nameTopic, mergeTopics, scan, summarize, checkRanks, writeSummary } from './scan.mjs'
 import { videoList } from './videos.mjs'
 
 const trend = (term, search_volume, related_queries = []) => ({ term, search_volume, related_queries })
@@ -121,12 +122,43 @@ test('uses the AI summary only when it is available and passes the checks', asyn
   const withReply = reply => writeSummary(lists, undefined, async () => reply)
 
   let sent
-  await writeSummary(lists, undefined, async (rules, data) => { sent = data; return 'Fine.' })
+  await writeSummary(lists, undefined, async (rules, data) => { sent = data; return 'Cuba ranked #1 on Google.' })
   assert.ok(sent.includes('1. Cuba (500,000+ searches)') && sent.includes(facts) && !sent.includes('secret/repo'))
-  assert.equal(await withReply('<think>It has 99 parts</think>\nCuba led with 500,000 searches.'), 'Cuba led with 500,000 searches. (Summary written by AI from the lists below.)')
+  assert.equal(await withReply('<think>It has 99 parts</think>\nCuba ranked #1 on Google with 500,000 searches.'), 'Cuba ranked #1 on Google with 500,000 searches. (Summary written by AI from the lists below.)')
 
   assert.equal(await writeSummary(lists), facts)
   assert.equal(await writeSummary(lists, undefined, async () => { throw new Error('offline') }), facts)
-  for (const bad of ['', undefined, 'Cuba led with 750,000 searches.', 'Cuba led and then', '**Cuba** led.', 'See https://example.com.', `${'Cuba led. '.repeat(100)}`])
+  for (const bad of ['', undefined, 'Cuba had 750,000 searches.', 'Cuba had and then', '**Cuba** trended.', 'See https://example.com.', 'Cuba trended. '.repeat(100), 'Cuba ranked #2 on Google.'])
     assert.equal(await withReply(bad), facts, String(bad).slice(0, 40))
+})
+
+test('gives the AI one more try, with the reason', async t => {
+  t.mock.method(console, 'log', () => {})
+  const lists = [{ name: 'Google', note: '', items: [{ title: 'Cuba' }, { title: 'Best Buy' }] }]
+  const asked = []
+  const text = await writeSummary(lists, undefined, async (rules, data) => { asked.push(data); return asked.length === 1 ? 'Best Buy ranked #1 on Google.' : 'Cuba ranked #1 on Google.' })
+  assert.match(text, /^Cuba ranked #1 on Google\. \(Summary written by AI/)
+  assert.ok(asked.length === 2 && asked[1].includes('Best Buy is not #1 on Google'))
+})
+
+test('checks every rank in the AI summary against the lists', async () => {
+  const { lists } = JSON.parse(await readFile(new URL('./site/data/2027-01-01.json', import.meta.url), 'utf8'))
+  const ok = text => assert.doesNotThrow(() => checkRanks(text, lists), text)
+  const wrong = (text, reason) => assert.throws(() => checkRanks(text, lists), reason, text)
+
+  ok(summarize(lists))
+  ok("World Juniors ranked #3 on Google, #1 on X and #10 on Wikipedia, while Cuba Strikes ranked #2 on Google and appeared in three of r/canada's top 10 posts, including #1.")
+  ok("New Year's Eve was #1 on Google, with Cuba Strikes #1 in YouTube searches, #worldjuniors #1 on X and Werwulf #1 on Wikipedia.")
+  ok('PM Carney condemns U.S. strikes on Cuba was #1 on r/canada.')
+
+  // The first two are what the AI really wrote on 2027-01-01.
+  wrong("On YouTube, Cuba Strikes and New Year's Eve topped Google topic searches among Canadians.", /"topped"/)
+  wrong("New Year's Eve was #1 on Google, and #1 on X #1 #worldjuniors trended for 6 days.", /New Year's Eve is not #1 on X/)
+  wrong("New Year's Eve ranked #2 in YouTube searches.", /not #2 on YouTube/)
+  wrong('World Juniors ranked #2 on Google, while Cuba ranked #3 on Google.', /World Juniors is not #2/)
+  wrong("Cuba appeared in 4 of r/canada's top 10 posts.", /in 3 of/)
+  wrong("Cuba appeared in 3 of r/canada's top 10 posts, including #2.", /not #2 on Reddit/)
+  wrong('Something else ranked #1 on Google.', /the topic is not #1/)
+  wrong('Cuba ranked #11 on Google.', /not #11/)
+  wrong('The most read article was Werwulf.', /"most"/)
 })
