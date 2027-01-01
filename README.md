@@ -6,7 +6,8 @@ A static page with the week's top 10 in Canada on Google, YouTube (searches and 
 
 - `scan.mjs` gets the data and writes `site/data/<date>.json`. It needs Node 22+ and has no dependencies.
 - `videos.mjs` gets YouTube's most popular videos in Canada at every publish. YouTube does not allow keeping this data over 30 days, so it is not committed or archived.
-- `site/index.html` is the page. It shows whatever lists are in the data file.
+- `site/index.html` is the page. It shows whatever lists are in the data file, using `site/render.mjs`.
+- `prerender.mjs` copies `site/` to `dist/` with the newest lists written into the HTML, so search engines and AI crawlers that do not run JavaScript can read them. `dist/` is what gets published.
 - `.github/workflows/weekly.yml` scans and publishes on Mondays at 12:00 UTC (7 AM Eastern, 8 AM in summer). If one site fails, the page says so and shows the rest. If the whole scan fails, the previous lists stay online. Each scan commits its data to `main`, so pull before you work. A push to `main` republishes the page without scanning.
 
 The YouTube list takes the week's 24 biggest Google topics and ranks them by YouTube search interest. It is not YouTube's own trending list, so topics that are big only on YouTube are missing.
@@ -31,6 +32,7 @@ To use another Firecrawl server, also add a secret named `FIRECRAWL_API_URL`, su
     FIRECRAWL_API_KEY=... node scan.mjs    # a real scan, uses credits; add PRODUCTHUNT_TOKEN=... for that list
     YOUTUBE_API_KEY=... node videos.mjs    # optional, for the YouTube videos list
     npx serve site
+    node prerender.mjs && npx serve dist    # the page exactly as published
 
 ## Add a site
 

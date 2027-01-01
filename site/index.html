@@ -3,8 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Canada Top 10 Trends</title>
+<title>Canada Top 10 Trends: What's Trending in Canada This Week</title>
 <meta name="description" content="The top 10 trending topics in Canada on Google, YouTube, Reddit, X and Wikipedia, plus Hacker News, GitHub and Product Hunt, updated every Monday.">
+<link rel="canonical" href="https://macsymgit.github.io/canada-trends/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Canada Top 10 Trends">
+<meta property="og:locale" content="en_CA">
+<meta property="og:url" content="https://macsymgit.github.io/canada-trends/">
+<meta property="og:title" content="What's Trending in Canada This Week">
+<meta property="og:description" content="The top 10 trending topics in Canada on Google, YouTube, Reddit, X and Wikipedia, plus Hacker News, GitHub and Product Hunt, updated every Monday.">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><rect width='10' height='10' fill='%23c8102e'/><path d='M2 7l2-3 2 2 2-4' stroke='white' fill='none'/></svg>">
 <style>
   :root { color-scheme: light dark; --bg: light-dark(#eef2f8, #0f1830); --ink: light-dark(#0f1a33, #eaf0fb);
@@ -86,41 +94,22 @@
   <p id="youtube-terms" hidden>The YouTube videos list uses YouTube API Services. By using it you agree to the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. See also the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. This site sets no cookies and collects no visitor data itself; GitHub hosts it and may log visits.</p>
 </footer>
 <script type="module">
+  import { renderList, renderLists, updatedText } from './render.mjs'
+
   const $ = id => document.getElementById(id)
-  const el = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls ?? '', textContent: text ?? '' })
   const getJson = async path => {
     const res = await fetch(path, { cache: 'no-cache' })
     if (!res.ok) throw new Error(`${path}: ${res.status}`)
     return res.json()
-  }
-  function topic(item, rank, linkText) {
-    const li = el('li'), details = el('details'), summary = el('summary'), more = el('div', 'more')
-    if (item.bar) summary.style.setProperty('--size', `${item.bar}%`)
-    summary.append(el('span', 'rank', rank), el('span', 'title', item.title), el('span', 'value', item.value))
-    if (item.text) more.append(el('p', '', item.text))
-    more.append(Object.assign(el('a', '', linkText), { href: item.url, target: '_blank', rel: 'noopener' }))
-    details.append(summary, more)
-    li.append(details)
-    return li
   }
 
   async function show(week) {
     try {
       const { updated, lists } = await getJson(`data/${week}.json`)
       const showVideos = videos && week === newest
-      if (showVideos) lists.splice(2, 0, videos)
+      $('lists').innerHTML = renderLists(lists, showVideos ? renderList(videos) : '')
       $('youtube-terms').hidden = !showVideos
-      $('updated').textContent = `Last updated ${new Date(updated).toLocaleString('en-CA', { dateStyle: 'full', timeStyle: 'short', timeZone: 'America/Toronto' })} ET`
-      $('lists').replaceChildren(...lists.map(list => {
-        const section = el('section'), lead = el('div', 'lead'), first = el('ol'), rest = Object.assign(el('ol'), { start: 2 })
-        section.dataset.site = list.name
-        const [top, ...others] = list.items.map((item, i) => topic(item, i + 1, list.linkText))
-        if (top) first.append(top)
-        rest.append(...others)
-        lead.append(el('h2', '', list.name), el('p', 'note', list.note), first)
-        section.append(lead, rest)
-        return section
-      }))
+      $('updated').textContent = updatedText(updated)
     } catch (err) {
       console.error(err)
       $('lists').replaceChildren()
@@ -128,6 +117,8 @@
     }
   }
 
+  // The published page already holds the newest week (see prerender.mjs), except for the YouTube videos.
+  const prerendered = $('lists').dataset.week
   let newest, videos
   try {
     const weeks = await getJson('data/index.json')
@@ -136,10 +127,13 @@
     videos = await getJson('data/videos.json').then(v => v && Date.now() - Date.parse(v.updated) < 30 * 864e5 ? v : null).catch(() => null)
     $('week').append(...weeks.map(w => new Option(new Date(`${w}T12:00`).toLocaleDateString('en-CA', { dateStyle: 'medium' }), w)))
     $('week').onchange = e => show(e.target.value)
-    await show(newest)
+    if (prerendered === newest) {
+      $('videos').outerHTML = videos ? renderList(videos) : ''
+      $('youtube-terms').hidden = !videos
+    } else await show(newest)
   } catch (err) {
     console.error(err)
-    $('updated').textContent = 'No lists published yet.'
+    if (!prerendered) $('updated').textContent = 'No lists published yet.'
   }
 </script>
 </body>

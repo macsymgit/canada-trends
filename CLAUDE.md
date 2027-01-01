@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Static page of weekly top 10 trends for Canada, live at https://macsymgit.github.io/canada-trends/. Plain Node 22+ ES modules and one HTML file: no dependencies, no `package.json`, no build step, no linter.
+Static page of weekly top 10 trends for Canada, live at https://macsymgit.github.io/canada-trends/. Plain Node 22+ ES modules and one HTML file: no dependencies, no `package.json`, no linter. The only build step is `prerender.mjs`, which runs at publish.
 
 ## Commands
 
@@ -11,12 +11,13 @@ Static page of weekly top 10 trends for Canada, live at https://macsymgit.github
     FIRECRAWL_API_KEY=... node scan.mjs                # real scan: spends about 36 Firecrawl credits, writes site/data/
     YOUTUBE_API_KEY=... node videos.mjs                # writes site/data/videos.json
     npx serve site                                     # preview the page (it uses fetch, so file:// does not work)
+    node prerender.mjs && npx serve dist               # preview it exactly as published
 
 To preview the YouTube videos list without a key, save https://macsymgit.github.io/canada-trends/data/videos.json as `site/data/videos.json` (git-ignored).
 
 ## Publishing
 
-`.github/workflows/weekly.yml` is the only deploy path, and every run tests, runs `videos.mjs` and publishes `site/`.
+`.github/workflows/weekly.yml` is the only deploy path, and every run tests, runs `videos.mjs` and `prerender.mjs`, and publishes `dist/` (git-ignored).
 
 - **Push to `main`**: goes live immediately. It does not scan, so it costs no credits.
 - **Monday schedule or `gh workflow run weekly.yml`**: also runs `scan.mjs`, which spends credits, and commits the new data to `main`. Pull before you work.
@@ -25,12 +26,14 @@ API keys exist only as GitHub secrets: `FIRECRAWL_API_KEY`, `FIRECRAWL_API_URL` 
 
 ## Architecture
 
-Two scripts write JSON, and `site/index.html` renders it in the browser. They are separate because their data has different storage rules:
+Two scripts write JSON, and `site/render.mjs` turns it into HTML. They are separate because their data has different storage rules:
 
 - **`scan.mjs`** writes `site/data/<date>.json` and `index.json` (the list of weeks, newest first). These are committed and kept as the archive behind the week picker.
 - **`videos.mjs`** writes `site/data/videos.json`. YouTube's policies forbid keeping this data over 30 days, so never commit or archive it. The page shows it only on the newest week and hides it once it is 30 days old. The YouTube terms text in the footer must appear whenever the list does.
 
-Both produce the same list shape, which is the contract with the page: `{ name, note, linkText, items: [{ title, value, bar, url, text }] }`. `value`, `bar` (1-100, relative to number 1) and `text` are optional.
+`prerender.mjs` writes the newest week into the published HTML, because most AI crawlers do not run JavaScript. The browser renders older weeks and always adds the YouTube videos list: never prerender it, because of the 30-day rule. `render.mjs` runs in both places and builds HTML strings, so every value must go through `esc()`. `prerender.mjs` looks for `<main id="lists"></main>` and `Loading…` in `site/index.html` and fails the publish if either is missing.
+
+Both scripts produce the same list shape, which is the contract with the page: `{ name, note, linkText, items: [{ title, value, bar, url, text }] }`. `value`, `bar` (1-100, relative to number 1) and `text` are optional.
 
 `scan(call, getJson, getText, getLaunches)` takes its network functions as arguments, which is how the tests fake them. `call` runs a batch of Firecrawl data-provider requests (`POST /v2/scrape` with an `alexandria` body); `getJson` and `getText` are for free public APIs and pages. `getLaunches` is Product Hunt's API, and is undefined without a token, which drops that list. Sites run in parallel and are isolated: one that fails or returns fewer than 10 items becomes an empty "Could not be updated this week." list, and the scan throws only if every site fails.
 
