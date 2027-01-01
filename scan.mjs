@@ -1,5 +1,5 @@
 // Weekly scan: builds site/data/<date>.json. Run: FIRECRAWL_API_KEY=... node scan.mjs
-import { mkdir, readdir, writeFile } from 'node:fs/promises'
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 
 const GEO = 'CA'
@@ -246,11 +246,49 @@ export async function scan(call, getJson, getText, getLaunches) {
   return { updated: new Date().toISOString(), lists }
 }
 
+// "World Juniors" and "2027 World Junior Championships" both contain "world junior".
+const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').toLowerCase()
+  .replace(/[^\p{L}\p{N}]+/gu, ' ').trim().replace(/([^s ]{4,})s(?= |$)/g, '$1')
+const joinAnd = a => a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a[0]
+
+// Plain sentences on the topics that made more than one Canadian list, built only from names and ranks.
+// shortcut: starts from Google's topics and compares words, so it misses topics named differently elsewhere; upgrade if it misses big ones.
+export function summarize(lists, previous = []) {
+  const itemsOf = (from, name) => from.find(l => l.name === name)?.items ?? []
+  const keywordOf = i => nameTopic({ term: i.title, related_queries: i.text?.replace('Related: ', '').split(', ') ?? [] }).keyword
+  const ranks = (from, name, keyword) => itemsOf(from, name).flatMap(({ title }, i) =>
+    contains(plain(title), plain(keyword)) || plain(title) === plain(keyword).replaceAll(' ', '') ? [i + 1] : [])
+
+  const keywords = new Set([...itemsOf(lists, 'Google'), ...itemsOf(lists, 'YouTube')].map(keywordOf))
+  const found = [...keywords].map(keyword => {
+    const on = (name, label = `on ${name}`) => ranks(lists, name, keyword).slice(0, 1).map(r => `#${r} ${label}`)
+    // The YouTube list is made from Google's topics, so the two count as one list.
+    const google = on('Google')
+    const places = [...(google.length ? google : on('YouTube', 'in YouTube searches')), ...on('X'), ...on('Wikipedia')]
+    const posts = ranks(lists, 'Reddit', keyword)
+    const reddit = posts.length > 1 ? `${posts.length} of r/canada's top 10 posts, including #${posts[0]}` : `r/canada's #${posts[0]} post`
+    return {
+      count: places.length + (posts.length ? 1 : 0),
+      text: `${titleCase(keyword)} ranked ${joinAnd(places)}${posts.length ? `${places.length > 1 ? ',' : ''} and appeared in ${reddit}` : ''}.`,
+    }
+  }).filter(t => t.count > 1).sort((a, b) => b.count - a.count)
+
+  const still = itemsOf(lists, 'Google').filter(i => ranks(previous, 'Google', keywordOf(i)).length).map(i => i.title)
+  return [
+    found.length && `In Canada this week, ${found.length === 1 ? '1 topic' : `${found.length} topics`} made more than one list.`,
+    ...found.map(t => t.text),
+    still.length && `Still in Google's top 10 since the last update: ${joinAnd(still)}.`,
+  ].filter(Boolean).join(' ')
+}
+
 export async function save(result) {
   const date = new Date(result.updated).toLocaleDateString('en-CA', { timeZone: 'America/Toronto' })
   await mkdir(DATA_DIR, { recursive: true })
-  await writeFile(`${DATA_DIR}${date}.json`, JSON.stringify(result, null, 1))
-  const weeks = (await readdir(DATA_DIR)).filter(f => /^\d{4}-\d\d-\d\d\.json$/.test(f)).map(f => f.slice(0, 10)).sort().reverse()
+  const listWeeks = async () => (await readdir(DATA_DIR)).filter(f => /^\d{4}-\d\d-\d\d\.json$/.test(f)).map(f => f.slice(0, 10)).sort().reverse()
+  const last = (await listWeeks()).find(w => w < date)
+  const previous = last && JSON.parse(await readFile(`${DATA_DIR}${last}.json`, 'utf8')).lists
+  await writeFile(`${DATA_DIR}${date}.json`, JSON.stringify({ ...result, summary: summarize(result.lists, previous) }, null, 1))
+  const weeks = await listWeeks()
   await writeFile(`${DATA_DIR}index.json`, JSON.stringify(weeks))
   return date
 }

@@ -21,12 +21,14 @@
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink);
     font: 16px/1.4 "Segoe UI Variable Text", "SF Pro Text", system-ui, sans-serif; }
-  header, main, footer { max-width: 1480px; margin: auto; padding: 0 clamp(16px, 3vw, 40px); }
+  header, main, footer, .summary { max-width: 1480px; margin: auto; padding: 0 clamp(16px, 3vw, 40px); }
   header { padding-top: clamp(28px, 4vw, 52px); padding-bottom: 28px; display: flex; flex-wrap: wrap; gap: 16px 32px;
     align-items: end; justify-content: space-between; }
   h1, h2 { font-family: "Segoe UI Variable Display", "SF Pro Display", system-ui, sans-serif; }
   h1 { margin: 0; font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 800; line-height: 1; letter-spacing: -.045em; }
   #updated { margin: 12px 0 0; color: var(--soft); }
+  .summary p { max-width: 80ch; margin: 0 0 28px; }
+  .summary p:empty { display: none; }
   label { color: var(--soft); }
   select { font: inherit; font-weight: 600; color: var(--ink); background: var(--field); border: 1px solid var(--line);
     border-radius: 99px; padding: 10px 16px; margin-left: 6px; }
@@ -90,6 +92,7 @@
   </div>
   <label>Week of <select id="week"></select></label>
 </header>
+<div class="summary"><p id="summary"></p></div>
 <main id="lists"></main>
 <footer>Updated every Monday. Select a topic for details. Data: Google Trends via Firecrawl, Reddit, X via <a href="https://getdaytrends.com/canada/">getdaytrends.com</a>, Wikipedia, Hacker News, GitHub, <a href="https://www.producthunt.com">Product Hunt</a>.
   <p id="youtube-terms" hidden>The YouTube videos list uses YouTube API Services. By using it you agree to the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. See also the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. This site sets no cookies and collects no visitor data itself; GitHub hosts it and may log visits.</p>
@@ -106,14 +109,16 @@
 
   async function show(week) {
     try {
-      const { updated, lists } = await getJson(`data/${week}.json`)
+      const { updated, summary, lists } = await getJson(`data/${week}.json`)
       const showVideos = videos && week === newest
       $('lists').innerHTML = renderLists(lists, showVideos ? renderList(videos) : '')
       $('youtube-terms').hidden = !showVideos
       $('updated').textContent = updatedText(updated)
+      $('summary').textContent = summary ?? ''
     } catch (err) {
       console.error(err)
       $('lists').replaceChildren()
+      $('summary').textContent = ''
       $('updated').textContent = 'Could not load this list. Please try again later.'
     }
   }

@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { nameTopic, mergeTopics, scan } from './scan.mjs'
+import { nameTopic, mergeTopics, scan, summarize } from './scan.mjs'
 import { videoList } from './videos.mjs'
 
 const trend = (term, search_volume, related_queries = []) => ({ term, search_volume, related_queries })
@@ -93,4 +93,21 @@ test('lists YouTube videos, with or without a view count', () => {
   const [shown, hidden] = videoList([{ ...video, statistics: { viewCount: '1234567' } }, { ...video, statistics: {} }]).items
   assert.deepEqual(shown, { title: 'Song', value: '1.2M views', url: 'https://www.youtube.com/watch?v=abc', text: 'By Band' })
   assert.equal(hidden.value, '')
+})
+
+test('sums up the topics on more than one list', () => {
+  const list = (name, ...titles) => ({ name, items: titles.map(t => Array.isArray(t) ? { title: t[0], text: `Related: ${t[1]}` } : { title: t }) })
+  const lists = [
+    list('Google', 'Best Buy', ['Cuba Strikes', 'cuba news, cuba, us cuba'], 'World Juniors', "New Year's Eve"),
+    list('YouTube', 'Best Buy', 'Harry Potter', 'World Juniors'),
+    list('Reddit', 'PM condemns strikes on Cuba', 'Cubans in Canada', 'The situation in Cuba', 'Canada at the World Juniors'),
+    list('X', '#worldjuniors', '#Leafs'),
+    list('Wikipedia', 'Harry Potter (TV series)', '2027 World Junior Ice Hockey Championships'),
+    list('GitHub', 'someone/best-buy'),
+  ]
+  const text = "In Canada this week, 3 topics made more than one list. World Juniors ranked #3 on Google, #1 on X and #2 on Wikipedia, and appeared in r/canada's #4 post. " +
+    "Cuba ranked #2 on Google and appeared in 2 of r/canada's top 10 posts, including #1. Harry Potter ranked #2 in YouTube searches and #1 on Wikipedia."
+  assert.equal(summarize(lists), text)
+  assert.equal(summarize(lists, [list('Google', 'New Years Eve', 'Best Buy')]), `${text} Still in Google's top 10 since the last update: Best Buy and New Year's Eve.`)
+  assert.equal(summarize([list('Google', 'Best Buy'), list('YouTube', 'Best Buy'), list('Reddit')]), '')
 })

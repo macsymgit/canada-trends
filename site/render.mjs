@@ -1,7 +1,7 @@
 // Turns the lists into HTML. Used by the page and, at publish time, by prerender.mjs.
 // Titles and text come from other sites, so everything goes through esc().
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ESCAPES[c])
+export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ESCAPES[c])
 
 const topic = (item, rank, linkText) => `<li><details><summary${item.bar ? ` style="--size:${esc(item.bar)}%"` : ''}>` +
   `<span class="rank">${rank}</span> <span class="title">${esc(item.title)}</span> <span class="value">${esc(item.value)}</span></summary>` +

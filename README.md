@@ -5,6 +5,7 @@
 A static page with the week's top 10 in Canada on Google, YouTube (searches and videos), Reddit (r/canada), X and Wikipedia, plus Hacker News, GitHub and Product Hunt (worldwide), updated every Monday.
 
 - `scan.mjs` gets the data and writes `site/data/<date>.json`. It needs Node 22+ and has no dependencies.
+- Each scan also saves a short summary of the topics that made more than one Canadian list. It is built by code from names and ranks, not by AI.
 - `videos.mjs` gets YouTube's most popular videos in Canada at every publish. YouTube does not allow keeping this data over 30 days, so it is not committed or archived.
 - `site/index.html` is the page. It shows whatever lists are in the data file, using `site/render.mjs`.
 - `prerender.mjs` copies `site/` to `dist/` with the newest lists written into the HTML, so search engines and AI crawlers that do not run JavaScript can read them. `dist/` is what gets published.
