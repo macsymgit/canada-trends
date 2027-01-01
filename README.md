@@ -53,6 +53,38 @@ GitHub must be able to reach the address. To try it on the newest week without s
 
     gh workflow run weekly.yml -f summary_only=true
 
+### Change the model or provider
+
+No code change is needed. GitHub never shows a saved secret again, so note the old values first if you may want to go back.
+
+**Another model, same provider:** set the model, then write the summary again.
+
+    gh secret set AI_MODEL
+    gh workflow run weekly.yml -f summary_only=true
+
+**Another provider:** set all three before you run it, because a key works only with its own provider. If the new server needs no key, remove the old one with `gh secret delete AI_API_KEY`.
+
+    gh secret set AI_API_URL
+    gh secret set AI_MODEL
+    gh secret set AI_API_KEY
+    gh workflow run weekly.yml -f summary_only=true
+
+| Provider | `AI_API_URL` |
+|---|---|
+| OpenAI | `https://api.openai.com/v1` |
+| Anthropic (Claude) | `https://api.anthropic.com/v1` |
+| Google (Gemini) | `https://generativelanguage.googleapis.com/v1beta/openai` |
+| OpenRouter (many providers, one key) | `https://openrouter.ai/api/v1` |
+| Mistral | `https://api.mistral.ai/v1` |
+| Groq | `https://api.groq.com/openai/v1` |
+| DeepSeek | `https://api.deepseek.com/v1` |
+
+These addresses answered in January 2027, but no summary has been tested with each one. Copy the model name from the provider's own model list. Any other server works too if it has `/chat/completions`.
+
+**Check that it worked:** the run goes live when it finishes, and the summary on the page then ends with "Summary written by AI from the lists below." If it does not, open the run on GitHub: the warning gives the reason, such as a wrong key or model name, and the log shows each rejected reply. If replies are often rejected for wrong ranks, try a stronger model.
+
+### When the automatic summary is used
+
 The automatic summary, built from names and ranks, is used instead when `AI_API_URL` or `AI_MODEL` is not set, when the server fails or takes over 2 minutes, or when three replies in a row fail the checks. A reply is rejected if it is cut off, too long, has links or formatting, has a number that is not in the data, gives a wrong rank, or describes a rank in words such as "topped". The run then shows a warning with the reason. To turn AI off, delete `AI_MODEL`: `gh secret delete AI_MODEL`.
 
 The checks cover ranks, not everything: a real search count next to the wrong topic, or a claim with no number, can still get through. Nobody reads the text before it is published. Only the titles, scores and notes of the five Canadian lists are sent. The sources' terms on sending titles to an AI service have not been checked.
