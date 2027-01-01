@@ -2,7 +2,7 @@
 // Run at every publish: node prerender.mjs
 import { cp, readFile, rm, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
-import { esc, renderLists, updatedText } from './site/render.mjs'
+import { renderLists, renderSummary, updatedText } from './site/render.mjs'
 
 // YouTube's data may not be kept over 30 days, so the HTML only holds its place and the browser fills it in.
 const VIDEOS_SLOT = '<section id="videos"></section>'
@@ -13,7 +13,7 @@ export function prerender(page, week, { updated, summary, lists }) {
     return html.replace(from, () => to)
   }
   const html = fill(page, '<main id="lists"></main>', `<main id="lists" data-week="${week}">\n${renderLists(lists, VIDEOS_SLOT)}\n</main>`)
-  return fill(fill(html, 'Loading…', updatedText(updated)), '<p id="summary"></p>', `<p id="summary">${esc(summary)}</p>`)
+  return fill(fill(html, 'Loading…', updatedText(updated)), '<div id="summary"></div>', `<div id="summary">${renderSummary(summary)}</div>`)
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

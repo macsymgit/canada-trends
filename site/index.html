@@ -21,14 +21,17 @@
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink);
     font: 16px/1.4 "Segoe UI Variable Text", "SF Pro Text", system-ui, sans-serif; }
-  header, main, footer, .summary { max-width: 1480px; margin: auto; padding: 0 clamp(16px, 3vw, 40px); }
+  header, main, footer, #summary { max-width: 1480px; margin: auto; padding: 0 clamp(16px, 3vw, 40px); }
   header { padding-top: clamp(28px, 4vw, 52px); padding-bottom: 28px; display: flex; flex-wrap: wrap; gap: 16px 32px;
     align-items: end; justify-content: space-between; }
   h1, h2 { font-family: "Segoe UI Variable Display", "SF Pro Display", system-ui, sans-serif; }
   h1 { margin: 0; font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 800; line-height: 1; letter-spacing: -.045em; }
   #updated { margin: 12px 0 0; color: var(--soft); }
-  .summary p { max-width: 80ch; margin: 0 0 28px; }
-  .summary p:empty { display: none; }
+  #summary:not(:empty) { padding-bottom: 36px; }
+  #summary > * { max-width: 72ch; }
+  #summary p { margin: 6px 0 0; font-size: 1.125rem; }
+  #summary ul { margin: 12px 0 0; padding-left: 1.2em; display: grid; gap: 6px; }
+  #summary .credit { margin-top: 14px; color: var(--soft); font-size: .8125rem; }
   label { color: var(--soft); }
   select { font: inherit; font-weight: 600; color: var(--ink); background: var(--field); border: 1px solid var(--line);
     border-radius: 99px; padding: 10px 16px; margin-left: 6px; }
@@ -92,13 +95,13 @@
   </div>
   <label>Week of <select id="week"></select></label>
 </header>
-<div class="summary"><p id="summary"></p></div>
+<div id="summary"></div>
 <main id="lists"></main>
 <footer>Updated every Monday. Select a topic for details. Data: Google Trends via Firecrawl, Reddit, X via <a href="https://getdaytrends.com/canada/">getdaytrends.com</a>, Wikipedia, Hacker News, GitHub, <a href="https://www.producthunt.com">Product Hunt</a>.
   <p id="youtube-terms" hidden>The YouTube videos list uses YouTube API Services. By using it you agree to the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. See also the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. This site sets no cookies and collects no visitor data itself; GitHub hosts it and may log visits.</p>
 </footer>
 <script type="module">
-  import { renderList, renderLists, updatedText } from './render.mjs'
+  import { renderList, renderLists, renderSummary, updatedText } from './render.mjs'
 
   const $ = id => document.getElementById(id)
   const getJson = async path => {
@@ -114,11 +117,11 @@
       $('lists').innerHTML = renderLists(lists, showVideos ? renderList(videos) : '')
       $('youtube-terms').hidden = !showVideos
       $('updated').textContent = updatedText(updated)
-      $('summary').textContent = summary ?? ''
+      $('summary').innerHTML = renderSummary(summary)
     } catch (err) {
       console.error(err)
       $('lists').replaceChildren()
-      $('summary').textContent = ''
+      $('summary').replaceChildren()
       $('updated').textContent = 'Could not load this list. Please try again later.'
     }
   }

@@ -106,10 +106,10 @@ test('sums up the topics on more than one list', () => {
     list('Wikipedia', 'Harry Potter (TV series)', '2027 World Junior Ice Hockey Championships'),
     list('GitHub', 'someone/best-buy'),
   ]
-  const text = "In Canada this week, 3 topics made more than one list. World Juniors ranked #3 on Google, #1 on X and #2 on Wikipedia, and appeared in r/canada's #4 post. " +
-    "Cuba ranked #2 on Google and appeared in 2 of r/canada's top 10 posts, including #1. Harry Potter ranked #2 in YouTube searches and #1 on Wikipedia."
+  const text = "Here is what showed up on more than one list in Canada this week.\nWorld Juniors ranked #3 on Google, #1 on X and #2 on Wikipedia, and appeared in r/canada's #4 post.\n" +
+    "Cuba ranked #2 on Google and appeared in 2 of r/canada's top 10 posts, including #1.\nHarry Potter ranked #2 in YouTube searches and #1 on Wikipedia."
   assert.equal(summarize(lists), text)
-  assert.equal(summarize(lists, [list('Google', 'New Years Eve', 'Best Buy')]), `${text} Still in Google's top 10 since the last update: Best Buy and New Year's Eve.`)
+  assert.equal(summarize(lists, [list('Google', 'New Years Eve', 'Best Buy')]), `${text}\nStill in Google's top 10 since the last update: Best Buy and New Year's Eve.`)
   assert.equal(summarize([list('Google', 'Best Buy'), list('YouTube', 'Best Buy'), list('Reddit')]), '')
 })
 
@@ -118,17 +118,17 @@ test('uses the AI summary only when it is available and passes the checks', asyn
   const items = (...titles) => titles.map(title => ({ title, value: '500,000+ searches' }))
   const lists = [{ name: 'Google', note: 'Searches.', items: items('Cuba') }, { name: 'Reddit', note: 'Posts.', items: items('Cuba news') }, { name: 'GitHub', note: 'Projects.', items: items('secret/repo') }]
   const facts = summarize(lists)
-  assert.match(facts, /^In Canada this week, 1 topic/)
+  assert.match(facts, /^Here is what showed up/)
   const withReply = reply => writeSummary(lists, undefined, async () => reply)
 
   let sent
   await writeSummary(lists, undefined, async (rules, data) => { sent = data; return 'Cuba ranked #1 on Google.' })
   assert.ok(sent.includes('1. Cuba (500,000+ searches)') && sent.includes(facts) && !sent.includes('secret/repo'))
-  assert.equal(await withReply('<think>It has 99 parts</think>\nCuba ranked #1 on Google with 500,000 searches.'), 'Cuba ranked #1 on Google with 500,000 searches. (Summary written by AI from the lists below.)')
+  assert.equal(await withReply('<think>It has 99 parts</think>\nCuba was on our minds.\n\n- Cuba ranked #1  on Google with 500,000 searches.\n'), 'Cuba was on our minds.\nCuba ranked #1 on Google with 500,000 searches.\nSummary written by AI from the lists below.')
 
   assert.equal(await writeSummary(lists), facts)
   assert.equal(await writeSummary(lists, undefined, async () => { throw new Error('offline') }), facts)
-  for (const bad of ['', undefined, 'Cuba had 750,000 searches.', 'Cuba had and then', '**Cuba** trended.', 'See https://example.com.', 'Cuba trended. '.repeat(100), 'Cuba ranked #2 on Google.'])
+  for (const bad of ['', undefined, 'Cuba had 750,000 searches.', 'Cuba had and then', '**Cuba** trended.', 'See https://example.com.', 'Cuba trended. '.repeat(100), 'Cuba ranked #2 on Google.', 'Cuba was on our minds.\nIt ranked #1 on Google.'])
     assert.equal(await withReply(bad), facts, String(bad).slice(0, 40))
 })
 
@@ -137,7 +137,7 @@ test('gives the AI another try, with the reason', async t => {
   const lists = [{ name: 'Google', note: '', items: [{ title: 'Cuba' }, { title: 'Best Buy' }] }]
   const asked = []
   const text = await writeSummary(lists, undefined, async (rules, data) => { asked.push(data); return asked.length === 1 ? 'Best Buy ranked #1 on Google.' : 'Cuba ranked #1 on Google.' })
-  assert.match(text, /^Cuba ranked #1 on Google\. \(Summary written by AI/)
+  assert.match(text, /^Cuba ranked #1 on Google\.\nSummary written by AI/)
   assert.ok(asked.length === 2 && asked[1].includes('Best Buy is not #1 on Google'))
 })
 

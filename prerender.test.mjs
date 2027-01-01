@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises'
 import { prerender } from './prerender.mjs'
 
 const page = await readFile(new URL('./site/index.html', import.meta.url), 'utf8')
-const week = { updated: '2027-01-01T12:00:00Z', summary: 'Cuba <b>ranked</b> #2.', lists: [
+const week = { updated: '2027-01-01T12:00:00Z', summary: "Canada's week.\nCuba <i>ranked</i> #2.\nSummary written by AI from the lists below.", lists: [
   { name: 'Reddit', note: 'Top posts.', linkText: 'Open', items: [
     { title: `<img src=x onerror="alert(1)"> & 'costs' $& $1`, value: '9 points', bar: 100, url: 'https://example.com/?a=1&b="2"', text: '<b>3 comments</b>' },
     { title: 'Second', url: 'https://example.com/2' },
@@ -19,7 +19,7 @@ test('puts the newest lists in the page, escaped', () => {
   assert.ok(html.includes('href="https://example.com/?a=1&amp;b=&quot;2&quot;"'))
   assert.ok(html.includes('&lt;b&gt;3 comments&lt;/b&gt;'))
   assert.ok(html.includes('Second') && html.includes('Could not be updated this week.'))
-  assert.ok(html.includes('<p id="summary">Cuba &lt;b&gt;ranked&lt;/b&gt; #2.</p>'))
+  assert.ok(html.includes('<p>Canada&#39;s week.</p><ul><li>Cuba &lt;i&gt;ranked&lt;/i&gt; <b>#2</b>.</li></ul><p class="credit">Summary written by AI from the lists below.</p></div>'))
   assert.match(html, /Last updated Friday, January 1, 2027.* ET/)
   assert.ok(!html.includes('<img') && !html.includes('undefined') && !html.includes('Loading…'))
 })

@@ -16,5 +16,17 @@ export function renderList({ name, note, linkText, items }) {
 export const updatedText = updated =>
   `Last updated ${new Date(updated).toLocaleString('en-CA', { dateStyle: 'full', timeStyle: 'short', timeZone: 'America/Toronto' })} ET`
 
+export const AI_CREDIT = 'Summary written by AI from the lists below.'
+
+// The summary is plain text: an opening line, then one line per topic, then the credit if AI wrote it.
+export function renderSummary(summary) {
+  const lines = (summary ?? '').split('\n').filter(Boolean)
+  if (!lines.length) return ''
+  const credit = lines.at(-1) === AI_CREDIT ? `<p class="credit">${lines.pop()}</p>` : ''
+  // Not after "&", so that esc()'s own "&#39;" is left alone.
+  const [opening, ...topics] = lines.map(line => esc(line).replace(/(?<!&)#\d+(?!\w)/g, '<b>$&</b>'))
+  return `<h2>This week at a glance</h2><p>${opening}</p>${topics.length ? `<ul>${topics.map(t => `<li>${t}</li>`).join('')}</ul>` : ''}${credit}`
+}
+
 // videos is the HTML for the YouTube videos list, which goes third.
 export const renderLists = (lists, videos = '') => lists.map(renderList).toSpliced(2, 0, videos).join('\n')
