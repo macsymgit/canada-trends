@@ -290,14 +290,14 @@ async function fetchLaunches(postedAfter) {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${process.env.PRODUCTHUNT_TOKEN}` },
     body: JSON.stringify({
-      query: `query($postedAfter: DateTime!) { posts(first: ${TOP}, order: VOTES, postedAfter: $postedAfter) { nodes { name tagline votesCount commentsCount url } } }`,
+      query: `query($postedAfter: DateTime!) { posts(first: ${TOP}, order: VOTES, postedAfter: $postedAfter) { edges { node { name tagline votesCount commentsCount url } } } }`,
       variables: { postedAfter },
     }),
     signal: AbortSignal.timeout(30_000),
   })
   const { data, errors } = await res.json()
   if (!data?.posts) throw new Error(`Product Hunt returned ${res.status}: ${JSON.stringify(errors).slice(0, 300)}`)
-  return data.posts.nodes
+  return data.posts.edges.map(e => e.node)
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
